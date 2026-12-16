@@ -1,3 +1,4 @@
+import {populate} from './search-copy.js'
 import {settings,updateGraph,publicImage,poster} from './discovery.js'
 import {readFileSync} from 'node:fs'
 const source=readFileSync(process.cwd()+'/cms/template.html','utf8')
@@ -8,8 +9,10 @@ for(const f of fields){
 }
 fields.push(...settings)
 export {fields}
-export const withDefaults=data=>({...Object.fromEntries(settings.map(f=>[f.key,f.value])),siteLogo:'',opening:'on',...data})
-export const initial={...Object.fromEntries(fields.map(f=>[f.key,f.value])),faq}
+const original={...Object.fromEntries(fields.map(f=>[f.key,f.value])),faq}
+export const initial=populate(original,original)
+const defaults=Object.fromEntries(settings.map(f=>[f.key,initial[f.key]]))
+export const withDefaults=data=>({ ...defaults,siteLogo:'',opening:'on',...populate(data,original) })
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const valid=(yes,label)=>{if(!yes)throw Object.assign(new Error('Please check '+label+'.'),{http:400})}
 function youtube(v){
@@ -20,7 +23,7 @@ function youtube(v){
 export function validate(data){
   valid(data && typeof data==='object','your content')
   data=withDefaults(data)
-  const result={}
+  const result={searchEdition:1}
   for(const {key,type,limit,label,section,optional,choices} of fields){
     const v=data[key]??(type==='image'||type==='switch'?initial[key]:undefined),hint=section+' / '+label
     valid(typeof v==='string'&&(optional||type==='image'||v.trim())&&v.length<=limit,hint)
@@ -84,7 +87,7 @@ export function render(data){
   html.robots=[v.indexing==='on'?'index':'noindex',v.following==='on'?'follow':'nofollow','max-image-preview:'+v.imagePreview,v.snippets==='on'?'max-video-preview:-1, max-snippet:-1':'nosnippet'].join(', ')
   html.verifyTags=[['google-site-verification',html.googleVerify],['msvalidate.01',html.bingVerify]].map(([name,value])=>value?'<meta name="'+name+'" content="'+value+'">':'').join('\n')
   html.questionsHeading=v.questionsTitle===initial.questionsTitle?'Frequently asked <em>questions.</em>':html.questionsTitle
-  html.introduction=v.answerIntro?'<p style="margin:1em 0;line-height:1.6">'+html.answerIntro+'</p>':''
+  html.introduction=v.answerIntro?'<p style="margin:0 0 1.4em;line-height:1.6;color:#3a4860">'+html.answerIntro+'</p>':''
   for(let i=0;i<3;i++)html['service'+i+'Alt']||=html['service'+i+'Name']
   html.brandMark=v.siteLogo
     ?'<img class="site-wordmark" alt="HappyWit" fetchpriority="high" src="'+html.siteLogo+'">'

@@ -83,6 +83,7 @@ export default async function handler(req,res){
     // A tab opened before this release can still submit its existing draft.
     check(b.content&&typeof b.content==='object'&&!Array.isArray(b.content),'Missing draft content.')
     const submitted={...(state.draft||state.live),...b.content}
+    if(!b.content.searchEdition)delete submitted.searchEdition
     const now=new Date().toISOString()
     if(b.action==='save'){
       state.draft=validate(submitted)

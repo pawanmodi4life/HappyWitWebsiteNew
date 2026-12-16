@@ -38,3 +38,21 @@ assert(live['llms.txt'].includes(test.faq[0].a))
 assert(!live['llms.txt'].includes('draft-canary'))
 assert(live['sitemap.xml'].includes(test.canonical))
 console.log('Discovery tests passed')
+
+// Upgrade an older content record without replacing edited answers, images or verification.
+const {fields:legacyFields,faq}=JSON.parse((await import('node:fs')).readFileSync('cms/content.json','utf8'))
+const legacy={...Object.fromEntries(legacyFields.map(f=>[f.key,f.value])),faq}
+assert.deepEqual(validate(legacy),initial)
+const edited={...legacy,title:'My existing title',faq:[{...faq[0],a:'Our custom answer.'},faq[1]],socialImage:'https://example.org/art.png',bingVerify:'saved-id',siteLogo:'https://example.org/logo.png'}
+const upgraded=validate(edited)
+assert.equal(upgraded.title,edited.title)
+assert.equal(upgraded.siteLogo,edited.siteLogo)
+assert.equal(upgraded.faq[0].a,edited.faq[0].a)
+assert.equal(upgraded.faq[1].a,initial.faq[1].a)
+assert.equal(upgraded.socialImage,edited.socialImage)
+assert.equal(upgraded.bingVerify,edited.bingVerify)
+assert.equal(upgraded.socialAlt,'')
+assert.equal(validate({...upgraded,topics:''}).topics,'')
+assert.equal(validate({...legacy,film:'https://example.org/another.mp4'}).videoDate,'')
+assert.deepEqual(validate(initial),initial)
+console.log('Search content migration and custom edit tests passed')
