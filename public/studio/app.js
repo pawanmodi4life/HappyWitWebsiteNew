@@ -67,14 +67,29 @@ form.addEventListener('submit',async e=>{
   form.setAttribute('aria-busy','true');
   setStatus('Sending your brief to HappyWit…');
   const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),45000);
+  let timer=setTimeout(()=>controller.abort(),13000);
+  let saved=false;
+  try{
+    const response=await fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:controller.signal});
+    saved=response.ok && (await response.json()).saved===true;
+  }catch{}finally{clearTimeout(timer)}
+  if(saved){
+    form.reset();
+    setStatus('Thank you! Your brief is in HappyWit’s private inbox.','success');
+    controls.forEach(control=>control.disabled=false);
+    form.removeAttribute('aria-busy');
+    sendButton.textContent='Send brief';
+  }
+  const emailTimer=new AbortController();
+  timer=setTimeout(()=>emailTimer.abort(),20000);
   try{
     const response=await fetch(form.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{
       method:'POST',
       headers:{Accept:'application/json','Content-Type':'application/json'},
       body:JSON.stringify(data),
-      signal:controller.signal
+      signal:emailTimer.signal
     });
+    if(saved)return;
     const result=await response.json();
     if(/activat|confirm your email/i.test(result.message || '')){
       setStatus('Email delivery is awaiting activation. You can email us directly or chat on WhatsApp.','error');
@@ -85,9 +100,10 @@ form.addEventListener('submit',async e=>{
       throw new Error('Submission unconfirmed');
     }
   }catch{
-    setStatus('We couldn’t confirm delivery. Your brief is still here. You can email it directly or chat on WhatsApp.','error');
+    if(!saved)setStatus('We couldn’t confirm delivery. Your brief is still here. You can email it directly or chat on WhatsApp.','error');
   }finally{
     clearTimeout(timer);
+    if(saved)return;
     controls.forEach(control=>control.disabled=false);
     form.removeAttribute('aria-busy');
     sendButton.textContent='Send brief';
@@ -194,6 +210,14 @@ const filmError = $('.film-error',film);
 $$('.film-button').forEach(trigger=>trigger.addEventListener('click',()=>{
   film.showModal();
   filmError.hidden = true;
+  if(video.dataset.youtube){
+    const player=document.createElement('iframe');
+    player.src='https://www.youtube-nocookie.com/embed/'+video.dataset.youtube+'?autoplay=1';
+    player.title='HappyWit brand film';
+    player.allow='autoplay; fullscreen; picture-in-picture';
+    video.after(player);
+    return;
+  }
   if(video.error) video.load();
   video.play().catch(err=>{
     if(film.open && err.name!=='AbortError' && err.name!=='NotAllowedError') filmError.hidden=false;
@@ -203,6 +227,7 @@ video.addEventListener('error',()=>filmError.hidden=false);
 $('.film-head button').onclick=()=>film.close();
 film.addEventListener('click',e=>{if(e.target===film)film.close()});
 film.addEventListener('close',()=>{
+  $('iframe',film)?.remove();
   video.pause();
   if(video.readyState) video.currentTime=0;
 });

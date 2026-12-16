@@ -432,3 +432,9 @@ nav{max-height:calc(100dvh - var(--bar));overflow:auto}
  dialog[open]::backdrop{animation:appear .3s ease-out}
 }
 #contact .status a{display:inline;margin:0;font-size:inherit;color:#a9caff;text-decoration:underline;text-underline-offset:3px}
+.leader-card>.leader-art{position:absolute;z-index:-1;right:1%;bottom:-6%;height:120%;width:38%;object-fit:contain;object-position:center bottom}
+img.scene,.cms-image{display:block;max-width:100%;height:auto}
+img.stage{mix-blend-mode:normal;max-height:570px;object-fit:contain}
+#film iframe{width:100%;aspect-ratio:16/9;display:block;border:0}
+#film video[data-youtube]{display:none}
+@media(min-width:761px) and (max-width:950px){.offers article>img.scene{margin-left:0}}

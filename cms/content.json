@@ -1,0 +1,1123 @@
+{
+  "fields": [
+    {
+      "key": "intro",
+      "label": "Studio description",
+      "value": "Event Experience Intelligence Studio",
+      "type": "text",
+      "limit": 65,
+      "section": "Homepage",
+      "group": ""
+    },
+    {
+      "key": "line1",
+      "label": "Headline · line 1",
+      "value": "We build",
+      "type": "text",
+      "limit": 21,
+      "section": "Homepage",
+      "group": ""
+    },
+    {
+      "key": "line2",
+      "label": "Headline · line 2",
+      "value": "experiences that",
+      "type": "text",
+      "limit": 24,
+      "section": "Homepage",
+      "group": ""
+    },
+    {
+      "key": "line3",
+      "label": "Blue headline",
+      "value": "move",
+      "type": "text",
+      "limit": 14,
+      "section": "Homepage",
+      "group": ""
+    },
+    {
+      "key": "word",
+      "label": "Underlined word",
+      "value": "people",
+      "type": "text",
+      "limit": 14,
+      "section": "Homepage",
+      "group": ""
+    },
+    {
+      "key": "promise",
+      "label": "Supporting copy",
+      "value": "Powered by Human Creativity.\nEnhanced by AI. Driven by Emotion.",
+      "type": "area",
+      "limit": 210,
+      "section": "Homepage",
+      "group": ""
+    },
+    {
+      "key": "heroImage",
+      "label": "Hero illustration",
+      "value": "",
+      "type": "image",
+      "limit": 1024,
+      "section": "Homepage",
+      "group": ""
+    },
+    {
+      "key": "filmName",
+      "label": "Film title",
+      "value": "The HappyWit Story",
+      "type": "text",
+      "limit": 80,
+      "section": "Homepage",
+      "group": "Brand film"
+    },
+    {
+      "key": "film",
+      "label": "YouTube or MP4 link",
+      "value": "https://www.happywitevents.com/videos/happywit-brand-introduction.mp4",
+      "type": "film",
+      "limit": 1024,
+      "section": "Homepage",
+      "group": "Brand film"
+    },
+    {
+      "key": "num1",
+      "label": "Number",
+      "value": "20",
+      "type": "number",
+      "limit": 5,
+      "section": "Milestones",
+      "group": "Years of experience"
+    },
+    {
+      "key": "stat1",
+      "label": "Label",
+      "value": "Years of experience",
+      "type": "text",
+      "limit": 45,
+      "section": "Milestones",
+      "group": "Years of experience"
+    },
+    {
+      "key": "num2",
+      "label": "Number",
+      "value": "500",
+      "type": "number",
+      "limit": 5,
+      "section": "Milestones",
+      "group": "Experiences delivered"
+    },
+    {
+      "key": "stat2",
+      "label": "Label",
+      "value": "Experiences delivered",
+      "type": "text",
+      "limit": 45,
+      "section": "Milestones",
+      "group": "Experiences delivered"
+    },
+    {
+      "key": "num3",
+      "label": "Number",
+      "value": "8",
+      "type": "number",
+      "limit": 5,
+      "section": "Milestones",
+      "group": "Countries"
+    },
+    {
+      "key": "stat3",
+      "label": "Label",
+      "value": "Countries",
+      "type": "text",
+      "limit": 45,
+      "section": "Milestones",
+      "group": "Countries"
+    },
+    {
+      "key": "num4",
+      "label": "Number",
+      "value": "100",
+      "type": "number",
+      "limit": 5,
+      "section": "Milestones",
+      "group": "Brands served"
+    },
+    {
+      "key": "stat4",
+      "label": "Label",
+      "value": "Brands served",
+      "type": "text",
+      "limit": 45,
+      "section": "Milestones",
+      "group": "Brands served"
+    },
+    {
+      "key": "service0Name",
+      "label": "Service",
+      "value": "Corporate & brand events",
+      "type": "text",
+      "limit": 60,
+      "section": "Services",
+      "group": "Corporate & brand events"
+    },
+    {
+      "key": "service0Desc",
+      "label": "Description",
+      "value": "We plan and produce conferences, leadership meets, product launches and employee events, from the first invitation to the final cue.",
+      "type": "area",
+      "limit": 600,
+      "section": "Services",
+      "group": "Corporate & brand events"
+    },
+    {
+      "key": "service0List",
+      "label": "Deliverables · one per line",
+      "value": "Event concepts and guest journeys\nStage design, lighting and production\nAudience activities and live show calling",
+      "type": "lines",
+      "limit": 800,
+      "section": "Services",
+      "group": "Corporate & brand events"
+    },
+    {
+      "key": "service0Image",
+      "label": "Illustration",
+      "value": "",
+      "type": "image",
+      "limit": 1024,
+      "section": "Services",
+      "group": "Corporate & brand events"
+    },
+    {
+      "key": "service1Name",
+      "label": "Service",
+      "value": "Creative & AV",
+      "type": "text",
+      "limit": 60,
+      "section": "Services",
+      "group": "Creative & AV"
+    },
+    {
+      "key": "service1Desc",
+      "label": "Description",
+      "value": "We turn your message into a visual identity, a presentation or a film, with a consistent story across every screen.",
+      "type": "area",
+      "limit": 600,
+      "section": "Services",
+      "group": "Creative & AV"
+    },
+    {
+      "key": "service1List",
+      "label": "Deliverables · one per line",
+      "value": "Event identities and campaign artwork\nPresentation design and 3D visualisation\nFilms, motion graphics and social content",
+      "type": "lines",
+      "limit": 800,
+      "section": "Services",
+      "group": "Creative & AV"
+    },
+    {
+      "key": "service1Image",
+      "label": "Illustration",
+      "value": "",
+      "type": "image",
+      "limit": 1024,
+      "section": "Services",
+      "group": "Creative & AV"
+    },
+    {
+      "key": "service2Name",
+      "label": "Service",
+      "value": "Exhibitions & installations",
+      "type": "text",
+      "limit": 60,
+      "section": "Services",
+      "group": "Exhibitions & installations"
+    },
+    {
+      "key": "service2Desc",
+      "label": "Description",
+      "value": "We design and build exhibition stands and brand spaces that invite visitors to stop, try your products and start a conversation.",
+      "type": "area",
+      "limit": 600,
+      "section": "Services",
+      "group": "Exhibitions & installations"
+    },
+    {
+      "key": "service2List",
+      "label": "Deliverables · one per line",
+      "value": "Floor plans and 3D stand designs\nProduct displays and interactive zones\nFabrication and on-site installation",
+      "type": "lines",
+      "limit": 800,
+      "section": "Services",
+      "group": "Exhibitions & installations"
+    },
+    {
+      "key": "service2Image",
+      "label": "Illustration",
+      "value": "",
+      "type": "image",
+      "limit": 1024,
+      "section": "Services",
+      "group": "Exhibitions & installations"
+    },
+    {
+      "key": "aboutTitle",
+      "label": "Headline",
+      "value": "It starts with people.",
+      "type": "text",
+      "limit": 120,
+      "section": "About",
+      "group": ""
+    },
+    {
+      "key": "about1",
+      "label": "Introduction",
+      "value": "HappyWit is an event experience studio based in New Delhi. Before we sketch a stage or write a script, we ask who’s coming, what matters to them and what you want them to remember.",
+      "type": "area",
+      "limit": 850,
+      "section": "About",
+      "group": ""
+    },
+    {
+      "key": "about2",
+      "label": "Studio approach",
+      "value": "Our designers and producers work together from the first brief. We use AI to explore ideas and visualise spaces, then make creative decisions around the people who will be there.",
+      "type": "area",
+      "limit": 850,
+      "section": "About",
+      "group": ""
+    },
+    {
+      "key": "studioImage",
+      "label": "Studio illustration",
+      "value": "",
+      "type": "image",
+      "limit": 1024,
+      "section": "About",
+      "group": ""
+    },
+    {
+      "key": "processIntro",
+      "label": "Introduction",
+      "value": "Five steps take an idea from your first brief to the feedback guests share after the event.",
+      "type": "area",
+      "limit": 380,
+      "section": "Process",
+      "group": ""
+    },
+    {
+      "key": "step0",
+      "label": "Step name",
+      "value": "Discover",
+      "type": "text",
+      "limit": 45,
+      "section": "Process",
+      "group": "Step 1"
+    },
+    {
+      "key": "stepDesc0",
+      "label": "Description",
+      "value": "We agree on your audience, goals and measures of success, then turn them into a clear creative brief.",
+      "type": "area",
+      "limit": 480,
+      "section": "Process",
+      "group": "Step 1"
+    },
+    {
+      "key": "step1",
+      "label": "Step name",
+      "value": "Design",
+      "type": "text",
+      "limit": 45,
+      "section": "Process",
+      "group": "Step 2"
+    },
+    {
+      "key": "stepDesc1",
+      "label": "Description",
+      "value": "We develop the concept, visual identity and floor plan. We map what guests see and do from arrival to departure.",
+      "type": "area",
+      "limit": 480,
+      "section": "Process",
+      "group": "Step 2"
+    },
+    {
+      "key": "step2",
+      "label": "Step name",
+      "value": "Engage",
+      "type": "text",
+      "limit": 45,
+      "section": "Process",
+      "group": "Step 3"
+    },
+    {
+      "key": "stepDesc2",
+      "label": "Description",
+      "value": "We bring the space to life with live production, hands-on demonstrations and activities that invite people to take part.",
+      "type": "area",
+      "limit": 480,
+      "section": "Process",
+      "group": "Step 3"
+    },
+    {
+      "key": "step3",
+      "label": "Step name",
+      "value": "Amplify",
+      "type": "text",
+      "limit": 45,
+      "section": "Process",
+      "group": "Step 4"
+    },
+    {
+      "key": "stepDesc3",
+      "label": "Description",
+      "value": "We edit event footage into films, highlight reels and social posts that reach people beyond the venue.",
+      "type": "area",
+      "limit": 480,
+      "section": "Process",
+      "group": "Step 4"
+    },
+    {
+      "key": "step4",
+      "label": "Step name",
+      "value": "Measure",
+      "type": "text",
+      "limit": 45,
+      "section": "Process",
+      "group": "Step 5"
+    },
+    {
+      "key": "stepDesc4",
+      "label": "Description",
+      "value": "We compare participation and guest feedback with your goals, then share what worked and what we’d change next time.",
+      "type": "area",
+      "limit": 480,
+      "section": "Process",
+      "group": "Step 5"
+    },
+    {
+      "key": "teamIntro",
+      "label": "Introduction",
+      "value": "HappyWit is led by professionals with extensive experience across brands, industries and event formats. Our leadership brings creative direction and operational expertise together to guide every project from concept to completion.",
+      "type": "area",
+      "limit": 850,
+      "section": "Leadership",
+      "group": ""
+    },
+    {
+      "key": "lead0Name",
+      "label": "Name",
+      "value": "Pawan Modi",
+      "type": "text",
+      "limit": 48,
+      "section": "Leadership",
+      "group": "Pawan Modi"
+    },
+    {
+      "key": "lead0Role",
+      "label": "Role",
+      "value": "Business Lead & Creative Director",
+      "type": "text",
+      "limit": 92,
+      "section": "Leadership",
+      "group": "Pawan Modi"
+    },
+    {
+      "key": "lead0Bio",
+      "label": "Card introduction",
+      "value": "15+ years in storytelling, 2D design and 3D visualisation. Pawan uses AI to explore ideas and plan guest experiences.",
+      "type": "area",
+      "limit": 285,
+      "section": "Leadership",
+      "group": "Pawan Modi"
+    },
+    {
+      "key": "lead0Full",
+      "label": "Full profile",
+      "value": "Transforms ideas into immersive, AI-powered brand experiences through world-class storytelling and creative strategy.",
+      "type": "area",
+      "limit": 1400,
+      "section": "Leadership",
+      "group": "Pawan Modi"
+    },
+    {
+      "key": "lead0Skills",
+      "label": "Skills · one per line",
+      "value": "2D & 3D Strategy\nStorytelling\nExperiential Tech\nArt Direction\nIP Ideation",
+      "type": "lines",
+      "limit": 360,
+      "section": "Leadership",
+      "group": "Pawan Modi"
+    },
+    {
+      "key": "lead0Years",
+      "label": "Experience",
+      "value": "15 Years Experience",
+      "type": "text",
+      "limit": 45,
+      "section": "Leadership",
+      "group": "Pawan Modi"
+    },
+    {
+      "key": "lead0Card",
+      "label": "Card illustration",
+      "value": "",
+      "type": "image",
+      "limit": 1024,
+      "section": "Leadership",
+      "group": "Pawan Modi"
+    },
+    {
+      "key": "lead0Photo",
+      "label": "Profile photo",
+      "value": "",
+      "type": "image",
+      "limit": 1024,
+      "section": "Leadership",
+      "group": "Pawan Modi"
+    },
+    {
+      "key": "lead1Name",
+      "label": "Name",
+      "value": "Rahul Tiwari",
+      "type": "text",
+      "limit": 48,
+      "section": "Leadership",
+      "group": "Rahul Tiwari"
+    },
+    {
+      "key": "lead1Role",
+      "label": "Role",
+      "value": "Business Lead & Operations Director",
+      "type": "text",
+      "limit": 92,
+      "section": "Leadership",
+      "group": "Rahul Tiwari"
+    },
+    {
+      "key": "lead1Bio",
+      "label": "Card introduction",
+      "value": "20+ years in production, operations and logistics. Rahul coordinates budgets, crews and show schedules for large-scale events.",
+      "type": "area",
+      "limit": 285,
+      "section": "Leadership",
+      "group": "Rahul Tiwari"
+    },
+    {
+      "key": "lead1Full",
+      "label": "Full profile",
+      "value": "Leads flawless event execution with rigorous operational, budget, and logistical coordination globally.",
+      "type": "area",
+      "limit": 1400,
+      "section": "Leadership",
+      "group": "Rahul Tiwari"
+    },
+    {
+      "key": "lead1Skills",
+      "label": "Skills · one per line",
+      "value": "Operations\nBudget Management\nLogistics Planning\nGlobal Execution\nSafety Protocols",
+      "type": "lines",
+      "limit": 360,
+      "section": "Leadership",
+      "group": "Rahul Tiwari"
+    },
+    {
+      "key": "lead1Years",
+      "label": "Experience",
+      "value": "20 Years Experience",
+      "type": "text",
+      "limit": 45,
+      "section": "Leadership",
+      "group": "Rahul Tiwari"
+    },
+    {
+      "key": "lead1Card",
+      "label": "Card illustration",
+      "value": "",
+      "type": "image",
+      "limit": 1024,
+      "section": "Leadership",
+      "group": "Rahul Tiwari"
+    },
+    {
+      "key": "lead1Photo",
+      "label": "Profile photo",
+      "value": "",
+      "type": "image",
+      "limit": 1024,
+      "section": "Leadership",
+      "group": "Rahul Tiwari"
+    },
+    {
+      "key": "lead2Name",
+      "label": "Name",
+      "value": "Kulbir Singh",
+      "type": "text",
+      "limit": 48,
+      "section": "Leadership",
+      "group": "Kulbir Singh"
+    },
+    {
+      "key": "lead2Role",
+      "label": "Role",
+      "value": "Master of Event Experience",
+      "type": "text",
+      "limit": 92,
+      "section": "Leadership",
+      "group": "Kulbir Singh"
+    },
+    {
+      "key": "lead2Bio",
+      "label": "Card introduction",
+      "value": "30+ years in strategic leadership and client relations. Kulbir leads corporate accounts and manages event risk.",
+      "type": "area",
+      "limit": 285,
+      "section": "Leadership",
+      "group": "Kulbir Singh"
+    },
+    {
+      "key": "lead2Full",
+      "label": "Full profile",
+      "value": "30+ years of high-impact strategic leadership, managing high-profile corporate clients and expanding business footprints.",
+      "type": "area",
+      "limit": 1400,
+      "section": "Leadership",
+      "group": "Kulbir Singh"
+    },
+    {
+      "key": "lead2Skills",
+      "label": "Skills · one per line",
+      "value": "Strategic Leadership\nClient Relations\nEnterprise Growth\nEvent Governance\nRisk Mitigation",
+      "type": "lines",
+      "limit": 360,
+      "section": "Leadership",
+      "group": "Kulbir Singh"
+    },
+    {
+      "key": "lead2Years",
+      "label": "Experience",
+      "value": "30 Years Experience",
+      "type": "text",
+      "limit": 45,
+      "section": "Leadership",
+      "group": "Kulbir Singh"
+    },
+    {
+      "key": "lead2Card",
+      "label": "Card illustration",
+      "value": "",
+      "type": "image",
+      "limit": 1024,
+      "section": "Leadership",
+      "group": "Kulbir Singh"
+    },
+    {
+      "key": "lead2Photo",
+      "label": "Profile photo",
+      "value": "",
+      "type": "image",
+      "limit": 1024,
+      "section": "Leadership",
+      "group": "Kulbir Singh"
+    },
+    {
+      "key": "lead3Name",
+      "label": "Name",
+      "value": "Saurabh Sharma",
+      "type": "text",
+      "limit": 48,
+      "section": "Leadership",
+      "group": "Saurabh Sharma"
+    },
+    {
+      "key": "lead3Role",
+      "label": "Role",
+      "value": "Chief Editor & Producer",
+      "type": "text",
+      "limit": 92,
+      "section": "Leadership",
+      "group": "Saurabh Sharma"
+    },
+    {
+      "key": "lead3Bio",
+      "label": "Card introduction",
+      "value": "15+ years in AV direction and production. Saurabh shapes corporate films and live visuals from first cut to final edit.",
+      "type": "area",
+      "limit": 285,
+      "section": "Leadership",
+      "group": "Saurabh Sharma"
+    },
+    {
+      "key": "lead3Full",
+      "label": "Full profile",
+      "value": "Crafts cinematic narrative arcs, handling video production, AV direction, and post-production for premium brands.",
+      "type": "area",
+      "limit": 1400,
+      "section": "Leadership",
+      "group": "Saurabh Sharma"
+    },
+    {
+      "key": "lead3Skills",
+      "label": "Skills · one per line",
+      "value": "Creative Production\nAV Direction\nPost Production\nAV Producing\nCorporate Films\nMotion Editing",
+      "type": "lines",
+      "limit": 360,
+      "section": "Leadership",
+      "group": "Saurabh Sharma"
+    },
+    {
+      "key": "lead3Years",
+      "label": "Experience",
+      "value": "15 Years Experience",
+      "type": "text",
+      "limit": 45,
+      "section": "Leadership",
+      "group": "Saurabh Sharma"
+    },
+    {
+      "key": "lead3Card",
+      "label": "Card illustration",
+      "value": "",
+      "type": "image",
+      "limit": 1024,
+      "section": "Leadership",
+      "group": "Saurabh Sharma"
+    },
+    {
+      "key": "lead3Photo",
+      "label": "Profile photo",
+      "value": "",
+      "type": "image",
+      "limit": 1024,
+      "section": "Leadership",
+      "group": "Saurabh Sharma"
+    },
+    {
+      "key": "lead4Name",
+      "label": "Name",
+      "value": "Anoop Chauhan",
+      "type": "text",
+      "limit": 48,
+      "section": "Leadership",
+      "group": "Anoop Chauhan"
+    },
+    {
+      "key": "lead4Role",
+      "label": "Role",
+      "value": "Master of Event Experience",
+      "type": "text",
+      "limit": 92,
+      "section": "Leadership",
+      "group": "Anoop Chauhan"
+    },
+    {
+      "key": "lead4Bio",
+      "label": "Card introduction",
+      "value": "30+ years in corporate events and activations. Anoop turns clients’ business goals into live brand experiences.",
+      "type": "area",
+      "limit": 285,
+      "section": "Leadership",
+      "group": "Anoop Chauhan"
+    },
+    {
+      "key": "lead4Full",
+      "label": "Full profile",
+      "value": "Experienced experiential leader delivering high-impact corporate events and brand activations.",
+      "type": "area",
+      "limit": 1400,
+      "section": "Leadership",
+      "group": "Anoop Chauhan"
+    },
+    {
+      "key": "lead4Skills",
+      "label": "Skills · one per line",
+      "value": "Strategic Leadership\nClient Relations\nEnterprise Growth\nEvent Governance\nRisk Mitigation",
+      "type": "lines",
+      "limit": 360,
+      "section": "Leadership",
+      "group": "Anoop Chauhan"
+    },
+    {
+      "key": "lead4Years",
+      "label": "Experience",
+      "value": "30 Years Experience",
+      "type": "text",
+      "limit": 45,
+      "section": "Leadership",
+      "group": "Anoop Chauhan"
+    },
+    {
+      "key": "lead4Card",
+      "label": "Card illustration",
+      "value": "",
+      "type": "image",
+      "limit": 1024,
+      "section": "Leadership",
+      "group": "Anoop Chauhan"
+    },
+    {
+      "key": "lead4Photo",
+      "label": "Profile photo",
+      "value": "",
+      "type": "image",
+      "limit": 1024,
+      "section": "Leadership",
+      "group": "Anoop Chauhan"
+    },
+    {
+      "key": "signoff",
+      "label": "Closing line",
+      "value": "Creative vision. Operational precision. Experience you can rely on.",
+      "type": "text",
+      "limit": 120,
+      "section": "Leadership",
+      "group": ""
+    },
+    {
+      "key": "faqImage",
+      "label": "FAQ illustration",
+      "value": "",
+      "type": "image",
+      "limit": 1024,
+      "section": "FAQs",
+      "group": ""
+    },
+    {
+      "key": "contact",
+      "label": "Invitation",
+      "value": "Tell us what you’re planning. Pawan and the team will propose a creative direction and a delivery plan.",
+      "type": "area",
+      "limit": 400,
+      "section": "Contact",
+      "group": ""
+    },
+    {
+      "key": "email",
+      "label": "Public email",
+      "value": "hello@happywitevents.com",
+      "type": "email",
+      "limit": 140,
+      "section": "Contact",
+      "group": ""
+    },
+    {
+      "key": "phone",
+      "label": "Phone with country code",
+      "value": "+91 88512 21600",
+      "type": "phone",
+      "limit": 26,
+      "section": "Contact",
+      "group": ""
+    },
+    {
+      "key": "wa",
+      "label": "WhatsApp with country code",
+      "value": "918851221600",
+      "type": "phone",
+      "limit": 26,
+      "section": "Contact",
+      "group": ""
+    },
+    {
+      "key": "ig",
+      "label": "Instagram",
+      "value": "https://www.instagram.com/happywitevents/",
+      "type": "url",
+      "limit": 500,
+      "section": "Contact",
+      "group": ""
+    },
+    {
+      "key": "li",
+      "label": "LinkedIn",
+      "value": "https://www.linkedin.com/company/happywit-experiences/",
+      "type": "url",
+      "limit": 500,
+      "section": "Contact",
+      "group": ""
+    },
+    {
+      "key": "tag",
+      "label": "Footer hashtag",
+      "value": "#ThinkHappyThinkWit",
+      "type": "text",
+      "limit": 120,
+      "section": "Contact",
+      "group": ""
+    },
+    {
+      "key": "title",
+      "label": "Search title",
+      "value": "HappyWit | Events, Exhibitions & Creative AV in Delhi",
+      "type": "text",
+      "limit": 105,
+      "section": "Search & sharing",
+      "group": ""
+    },
+    {
+      "key": "desc",
+      "label": "Search description",
+      "value": "HappyWit is a New Delhi Experience Intelligence Studio for corporate events, exhibition design and creative AV, combining human creativity, AI and emotion.",
+      "type": "area",
+      "limit": 325,
+      "section": "Search & sharing",
+      "group": ""
+    }
+  ],
+  "faq": [
+    {
+      "topics": "planning",
+      "q": "What does HappyWit do?",
+      "a": "HappyWit is a New Delhi-based Experience Intelligence Studio for corporate events, exhibitions, creative and AV. We combine human creativity, AI and emotion through concept development, 2D/3D design, scripting, immersive engagement and show calling."
+    },
+    {
+      "topics": "exhibitions",
+      "q": "What goes into an exhibition stall design?",
+      "a": "Begin with your stand size, open sides, organiser rules, products and visitor journey. A useful design connects the layout, product demonstrations, graphics, AV and meeting space. Confirm design deliverables, fabrication responsibilities, venue approvals and execution support in the agreed scope."
+    },
+    {
+      "topics": "events",
+      "q": "Can HappyWit support a corporate event or product launch?",
+      "a": "HappyWit can help shape the concept, audience journey, stage and screen design, scripts, AV content, interactive moments and live show flow. Share the audience, objectives, location, date, format and budget so the appropriate deliverables can be agreed."
+    },
+    {
+      "topics": "events",
+      "q": "How can AI support corporate event engagement?",
+      "a": "AI can assist with content development, interactive prompts and personalised experience ideas when they serve a clear audience need. Human creative direction and on-site judgement remain central. Choose the interaction around a useful participant action rather than adding technology for its own sake."
+    },
+    {
+      "topics": "events",
+      "q": "What are event AV content and show calling?",
+      "a": "AV content includes films, motion graphics, presentations, scripts and screen content that carry the event story. Show calling coordinates the live sequence of speaker, video, audio, lighting and stage cues through an agreed run of show, rehearsals and clear communication with the technical team."
+    },
+    {
+      "topics": "exhibitions",
+      "q": "How do I choose an exhibition stall design agency in Delhi NCR?",
+      "a": "Compare agencies against the same brief, including the exhibition, stand size, open sides, organiser rules, products, city, dates and budget. Review relevant designs, material specifications and production responsibilities. Ask each proposal to identify fabrication, transport, installation, AV, electrical work, approvals and dismantling so you can compare the scope and exclusions clearly. HappyWit is based in New Delhi and can discuss the design and execution requirements for your brief."
+    },
+    {
+      "topics": "exhibitions",
+      "q": "What should a technology exhibition booth include?",
+      "a": "Start with the product you want visitors to understand and the conversation you want them to have. Plan visible branding, a clear product explanation, a working demonstration area and space for sales discussions. Confirm power, connectivity, equipment dimensions, ventilation, security and AV requirements with the product team. The layout should let people watch a demo and speak to a representative without blocking circulation."
+    },
+    {
+      "topics": "planning",
+      "q": "What information does HappyWit need for an event proposal?",
+      "a": "Share your objectives, audience, guest count, event format, city, dates, venue status, budget range and approval timeline. Include the services you need, such as concept development, stage design, AV content, registration, engagement or show calling. For exhibitions, add the organiser's stand plan and rules. HappyWit can then define the deliverables, production responsibilities and assumptions for the proposal."
+    },
+    {
+      "topics": "planning exhibitions",
+      "q": "What affects the cost of a corporate event or exhibition stall?",
+      "a": "Cost depends on the scope, location, duration, guest count or stand size, design complexity, materials, content and technical requirements. Compare itemised proposals that identify venue charges, fabrication, logistics, AV, staffing, taxes and exclusions where applicable. Share your budget range early so the proposed experience and production scope can be planned together."
+    },
+    {
+      "topics": "events",
+      "q": "What is Return on Experiences (ROX) in events?",
+      "a": "HappyWit uses ROX to consider anticipation before the event, engagement during it, and memory and action afterwards. Agree measures such as relevant registrations, participation, demo completion, recall and qualified follow-up against the objective. ROX complements financial ROI. These measures help teams plan and assess the event."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.happywitevents.com/#organization",
+        "name": "HappyWit Events",
+        "alternateName": "HappyWit",
+        "url": "https://www.happywitevents.com/",
+        "description": "A New Delhi Experience Intelligence Studio for corporate events, exhibitions, creative and AV, combining human creativity, AI and emotion.",
+        "email": "hello@happywitevents.com",
+        "telephone": "+91-8851221600",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "New Delhi",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/company/happywit-experiences/",
+          "https://www.instagram.com/happywitevents/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.happywitevents.com/#website",
+        "name": "HappyWit Events",
+        "url": "https://www.happywitevents.com/",
+        "publisher": {
+          "@id": "https://www.happywitevents.com/#organization"
+        },
+        "inLanguage": "en-IN"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://www.happywitevents.com/#homepage",
+        "url": "https://www.happywitevents.com/",
+        "name": "HappyWit | Events, Exhibitions & Creative AV in Delhi",
+        "isPartOf": {
+          "@id": "https://www.happywitevents.com/#website"
+        },
+        "about": {
+          "@id": "https://www.happywitevents.com/#organization"
+        },
+        "inLanguage": "en-IN",
+        "hasPart": [
+          {
+            "@id": "https://www.happywitevents.com/#questions"
+          },
+          {
+            "@id": "https://www.happywitevents.com/#film"
+          }
+        ],
+        "mentions": [
+          {
+            "@id": "https://www.happywitevents.com/#events"
+          },
+          {
+            "@id": "https://www.happywitevents.com/#creative-av"
+          },
+          {
+            "@id": "https://www.happywitevents.com/#exhibitions"
+          }
+        ]
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.happywitevents.com/#events",
+        "name": "Corporate & brand events",
+        "description": "Conferences, product launches, leadership meets, employee events and live show calling.",
+        "serviceType": "Corporate & brand events",
+        "url": "https://www.happywitevents.com/#services",
+        "provider": {
+          "@id": "https://www.happywitevents.com/#organization"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.happywitevents.com/#creative-av",
+        "name": "Creative & AV",
+        "description": "Event identities, 3D visualisation, presentations, films, live visuals and motion graphics.",
+        "serviceType": "Creative & AV",
+        "url": "https://www.happywitevents.com/#services",
+        "provider": {
+          "@id": "https://www.happywitevents.com/#organization"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.happywitevents.com/#exhibitions",
+        "name": "Exhibitions & installations",
+        "description": "Exhibition stall design and fabrication, product displays and on-site installation.",
+        "serviceType": "Exhibitions & installations",
+        "url": "https://www.happywitevents.com/#services",
+        "provider": {
+          "@id": "https://www.happywitevents.com/#organization"
+        }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://www.happywitevents.com/#film",
+        "name": "The HappyWit Story",
+        "description": "A 30-second introduction to HappyWit Events and its approach to creative brand experiences.",
+        "duration": "PT30S",
+        "contentUrl": "https://www.happywitevents.com/videos/happywit-brand-introduction.mp4",
+        "thumbnailUrl": "https://www.happywitevents.com/images/hero/home-video-poster.webp",
+        "uploadDate": "2026-11-04T11:25:26Z",
+        "publisher": {
+          "@id": "https://www.happywitevents.com/#organization"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.happywitevents.com/#questions",
+        "url": "https://www.happywitevents.com/#questions",
+        "name": "Frequently asked questions",
+        "isPartOf": {
+          "@id": "https://www.happywitevents.com/#website"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does HappyWit do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HappyWit is a New Delhi-based Experience Intelligence Studio for corporate events, exhibitions, creative and AV. We combine human creativity, AI and emotion through concept development, 2D/3D design, scripting, immersive engagement and show calling."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What goes into an exhibition stall design?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Begin with your stand size, open sides, organiser rules, products and visitor journey. A useful design connects the layout, product demonstrations, graphics, AV and meeting space. Confirm design deliverables, fabrication responsibilities, venue approvals and execution support in the agreed scope."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can HappyWit support a corporate event or product launch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HappyWit can help shape the concept, audience journey, stage and screen design, scripts, AV content, interactive moments and live show flow. Share the audience, objectives, location, date, format and budget so the appropriate deliverables can be agreed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can AI support corporate event engagement?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AI can assist with content development, interactive prompts and personalised experience ideas when they serve a clear audience need. Human creative direction and on-site judgement remain central. Choose the interaction around a useful participant action rather than adding technology for its own sake."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are event AV content and show calling?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AV content includes films, motion graphics, presentations, scripts and screen content that carry the event story. Show calling coordinates the live sequence of speaker, video, audio, lighting and stage cues through an agreed run of show, rehearsals and clear communication with the technical team."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I choose an exhibition stall design agency in Delhi NCR?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Compare agencies against the same brief, including the exhibition, stand size, open sides, organiser rules, products, city, dates and budget. Review relevant designs, material specifications and production responsibilities. Ask each proposal to identify fabrication, transport, installation, AV, electrical work, approvals and dismantling so you can compare the scope and exclusions clearly. HappyWit is based in New Delhi and can discuss the design and execution requirements for your brief."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should a technology exhibition booth include?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start with the product you want visitors to understand and the conversation you want them to have. Plan visible branding, a clear product explanation, a working demonstration area and space for sales discussions. Confirm power, connectivity, equipment dimensions, ventilation, security and AV requirements with the product team. The layout should let people watch a demo and speak to a representative without blocking circulation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What information does HappyWit need for an event proposal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Share your objectives, audience, guest count, event format, city, dates, venue status, budget range and approval timeline. Include the services you need, such as concept development, stage design, AV content, registration, engagement or show calling. For exhibitions, add the organiser's stand plan and rules. HappyWit can then define the deliverables, production responsibilities and assumptions for the proposal."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What affects the cost of a corporate event or exhibition stall?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cost depends on the scope, location, duration, guest count or stand size, design complexity, materials, content and technical requirements. Compare itemised proposals that identify venue charges, fabrication, logistics, AV, staffing, taxes and exclusions where applicable. Share your budget range early so the proposed experience and production scope can be planned together."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is Return on Experiences (ROX) in events?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HappyWit uses ROX to consider anticipation before the event, engagement during it, and memory and action afterwards. Agree measures such as relevant registrations, participation, demo completion, recall and qualified follow-up against the objective. ROX complements financial ROI. These measures help teams plan and assess the event."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

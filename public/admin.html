@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>HappyWit · Studio CMS</title>
+<link rel="icon" href="/studio/assets/mark.svg">
+<link rel="stylesheet" href="/studio/admin.css">
+<script defer src="/studio/admin.js"></script>
+</head>
+<body>
+<template id="brand"><svg viewBox="116 187 950 291" role="img" aria-label="HappyWit" class="brand"><image href="/studio/assets/cred-01.webp" width="2048" height="1152"/></svg></template>
+<main id="gate">
+<div class="welcome">
+<div class="logo"></div>
+<svg class="art" viewBox="1073 263 930 544" aria-hidden="true"><defs><clipPath id="heroCut"><path d="M1078 270H2000V712L1953 737L1678 791Q1608 802 1570 794L1350 736V751H1274V779H1264V754H1229V792H1219V755H1207Q1203 800 1191 800H1124L1080 714Z"/></clipPath></defs><image href="/studio/assets/cred-02.webp" width="2048" height="1152" clip-path="url(#heroCut)"/></svg>
+<p>Powered by human creativity.<br><em>Driven by emotion.</em></p>
+</div>
+<div class="access">
+<form id="login">
+<div class="logo"></div>
+<small>Studio CMS</small>
+<h1 id="welcome">Welcome back.</h1>
+<p id="instruction">Checking your account…</p>
+<fieldset disabled>
+<label>Login ID<input type="email" name="login" autocomplete="username" required placeholder="Your email address"></label>
+<label id="code" hidden>One-time setup code<input name="code" autocomplete="one-time-code" spellcheck="false" autocapitalize="off"></label>
+<label><span id="pwLabel">Password</span><input type="password" name="password" autocomplete="current-password" required maxlength="128" minlength="12"></label>
+<label id="repeat" hidden>Confirm new password<input type="password" name="repeat" autocomplete="new-password"></label>
+<button class="primary" id="enter">Sign in</button>
+</fieldset>
+<div id="error" role="alert"></div>
+<a href="/">Back to website</a>
+</form>
+</div>
+</main>
+<div id="workspace" hidden>
+<aside>
+<div class="logo"></div>
+<small>Website editor</small>
+<nav aria-label="CMS sections"></nav>
+<div class="account"><a href="/" target="_blank" rel="noopener">View live site</a>
+<button id="change">Change password</button><button id="out">Sign out</button></div>
+</aside>
+<main id="desk">
+<header>
+<select aria-label="Select a section" id="sections"></select>
+<div><strong>HappyWit Events</strong><span id="state"></span></div>
+<div id="tools"><button id="preview">Preview</button><button id="save">Save draft</button><button id="publish" class="primary">Publish</button></div>
+</header>
+<div id="body">
+<div class="heading"><div><small id="kicker">Website content</small><h1 id="title"></h1></div><div id="extras"></div></div>
+<div id="content"></div>
+<div id="restore"></div>
+<div class="mobile-account"><button id="mobile-pw">Change password</button><button id="mobile-out">Sign out</button></div>
+</div>
+</main>
+</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="viewer"><div><strong>Draft preview</strong><button id="close">Close preview</button></div><iframe title="Draft preview" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></dialog>
+<dialog id="password"><h2>Change password</h2><form id="passwordForm">
+<label>Current password<input type="password" autocomplete="current-password" required name="current"></label>
+<label>New password<input type="password" required autocomplete="new-password" minlength="12" maxlength="128" name="password"></label>
+<label>Confirm new password<input type="password" required autocomplete="new-password" name="repeat"></label>
+<div class="row"><button type="button" id="cancel">Cancel</button><button class="primary">Save password</button></div><p role="alert"></p>
+</form></dialog>
+</body></html>

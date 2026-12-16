@@ -1,0 +1,11 @@
+{
+  "functions": {
+    "api/site.js": {"includeFiles": "cms/*"},
+    "api/admin.js": {"includeFiles": "cms/*"}
+  },
+  "routes": [
+    {"src":"/admin/?","dest":"/admin.html"},
+    {"src":"/(?:index\\.html)?","dest":"/api/site"},
+    {"handle":"filesystem"}
+  ]
+}
