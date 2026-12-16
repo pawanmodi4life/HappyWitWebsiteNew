@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s)
 const make=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n}
 const button=(title,action,cls='')=>{const b=make('button',title,cls);b.type='button';b.onclick=action;return b}
 document.querySelectorAll('.logo').forEach(n=>n.append($('#brand').content.cloneNode(true)))
-let state,fields,content,setup,dirty=false,section='Homepage',busy=false,timer
+let state,fields,content,setup,dirty=false,section='Branding',busy=false,timer
 const msg=text=>{const box=$('#toast');box.hidden=false;box.textContent=text;clearTimeout(timer);timer=setTimeout(()=>box.hidden=true,6000)}
 const date=s=>new Date(s).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'})
 async function api(action,args={}){
@@ -71,33 +71,63 @@ function input(label,val,kind,limit,update){
   wrap.append(n)
   return wrap
 }
+function openingControl(f,box){
+  const wrap=make('label','','opening-toggle')
+  const n=make('input')
+  n.type='checkbox'
+  n.checked=content[f.key]!=='off'
+  n.onchange=()=>{content[f.key]=n.checked?'on':'off';changed()}
+  wrap.append(n,make('span',f.label))
+  box.append(wrap,make('p','Play a short logo reveal when the homepage opens. Select Preview to watch it. People who prefer reduced motion skip the animation.','muted'))
+}
+
 function picture(f,box){
+  const logo=f.key==='siteLogo'
   const row=make('div','','row'),choose=make('input'),image=make('img')
   choose.type='file';choose.accept='image/jpeg,image/png,image/webp';choose.hidden=true
-  image.alt='Selected image'
+  image.alt=logo?'Selected website logo':'Selected image'
+  const sample=make('div','','logo-sample')
+  if(logo){
+    sample.append($('#brand').content.cloneNode(true),image)
+    box.append(make('h2','Website logo'),make('p','One logo appears in the header, footer and opening animation. A wide image with a transparent background works best.','muted'),sample)
+  }
   const refresh=()=>{
     const src=content[f.key]
     image.hidden=!/^(https:\/\/|\/api\/media\?file=)/.test(src)
     if(!image.hidden)image.src=src;else image.removeAttribute('src')
+    if(logo)sample.querySelector('svg').style.display=image.hidden?'block':'none'
   }
-  const field=input(f.label,content[f.key],f.type,f.limit,v=>{content[f.key]=v;refresh()})
+  const field=input(logo?'Logo URL or uploaded image path':f.label,content[f.key],f.type,f.limit,v=>{content[f.key]=v;refresh()})
   const set=v=>{field.querySelector('input').value=v;content[f.key]=v;changed();refresh()}
-  const upload=button('Upload image',()=>choose.click())
+  const title=logo?'Upload logo':'Upload image'
+  const upload=button(title,()=>choose.click(),logo?'primary':'')
   choose.onchange=async()=>{
     const file=choose.files[0]
     if(!file)return
     choose.value=''
     if(file.size>2097152)return msg('Choose an image under 2 MB.')
     upload.textContent='Uploading…';upload.disabled=true
+    if(logo)$('#tools').inert=true
     try{
+      if(logo){
+        const test=new Image()
+        test.src=URL.createObjectURL(file)
+        try{await test.decode()}catch{throw Error('This logo could not be opened. Choose a PNG, JPEG or WebP.')}
+        finally{URL.revokeObjectURL(test.src)}
+      }
       const encoded=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.onerror=()=>reject(Error('Cannot read image.'));reader.readAsDataURL(file)})
       const result=await api('upload',{file:encoded})
       set(result.url)
       msg('Image uploaded. Save the draft or publish your changes.')
-    }catch(e){msg(e.message)}finally{upload.textContent='Upload image';upload.disabled=false}
+    }catch(e){msg(e.message)}finally{upload.textContent=title;upload.disabled=false;if(logo)$('#tools').inert=false}
   }
   row.append(choose,upload,button('Use original',()=>set('')),make('span','PNG, JPG or WebP · 2 MB maximum','muted'))
-  box.append(field,image,row);refresh()
+  if(logo){
+    const more=make('details')
+    more.append(make('summary','Image link'),field)
+    box.append(row,more)
+  }else box.append(field,image,row)
+  refresh()
 }
 function panel(title){
   const box=make('section','','panel')
@@ -170,7 +200,8 @@ function show(name,scroll=true){
   let last,box
   for(const f of fields.filter(f=>f.section===name)){
     if(f.group!==last){last=f.group;box=panel(last)}
-    if(f.type==='image')picture(f,box)
+    if(f.type==='switch')openingControl(f,box)
+    else if(f.type==='image')picture(f,box)
     else box.append(input(f.label,content[f.key],f.type,f.limit,v=>content[f.key]=v))
     if(f.key==='email')box.append(make('p','This changes the public contact link. Form notifications still go to hello@happywitevents.com.','muted'))
   }

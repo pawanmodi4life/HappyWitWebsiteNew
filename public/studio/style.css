@@ -438,3 +438,45 @@ img.stage{mix-blend-mode:normal;max-height:570px;object-fit:contain}
 #film iframe{width:100%;aspect-ratio:16/9;display:block;border:0}
 #film video[data-youtube]{display:none}
 @media(min-width:761px) and (max-width:950px){.offers article>img.scene{margin-left:0}}
+
+/* The same mark appears in the intro and both home links. */
+.site-wordmark{display:block;object-fit:contain;width:100%;height:auto;aspect-ratio:950/291}
+.brand:has(.site-wordmark){mix-blend-mode:normal}
+.brand-opening{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .brand-opening{
+    position:fixed;inset:0;z-index:20;display:grid;place-items:center;
+    background:white;pointer-events:none;visibility:hidden;
+    animation:intro-curtain 1.52s ease-in-out both;
+  }
+  .opening-mark{
+    position:relative;width:min(66vw,430px,115vh);aspect-ratio:950/291;
+    animation:mark-arrival 1.52s cubic-bezier(.2,.75,.22,1) both;
+  }
+  .opening-mark>:first-child{width:100%;height:100%;animation:mark-wipe .62s .02s cubic-bezier(.3,0,.18,1) both}
+  .original .opening-mark>:first-child{filter:contrast(1.08) brightness(1.045)}
+  .smile-trace{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .replacement .smile-trace{top:56%;left:17%;width:66%;transform:translateX(20%)}
+  .smile-trace path{stroke-dasharray:1 1;animation:draw-smile .85s .32s cubic-bezier(.42,.03,.25,1) both}
+  html:has(:target) .brand-opening,body:focus-within .brand-opening{display:none}
+  body:has(.brand-opening):not(:has(:target)) .copy>*{animation-delay:1.13s}
+  body:has(.brand-opening):not(:has(:target)) .under path:first-child{animation-delay:1.37s}
+  body:has(.brand-opening):not(:has(:target)) .under path+path{animation-delay:1.95s}
+}
+@keyframes intro-curtain{
+  0%,73%{visibility:visible;opacity:1}
+  99%{visibility:visible;opacity:0}
+  100%{visibility:hidden;opacity:0}
+}
+@keyframes mark-arrival{
+  from{transform:translateY(10px) scale(.9)}
+  60%,74%{transform:translateY(0) scale(1)}
+  to{transform:translateY(-12px) scale(.97);opacity:0}
+}
+@keyframes mark-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes draw-smile{
+  0%{stroke-dashoffset:1;opacity:0}
+  8%{opacity:1}
+  70%{stroke-dashoffset:0;opacity:1}
+  100%{stroke-dashoffset:0;opacity:0}
+}

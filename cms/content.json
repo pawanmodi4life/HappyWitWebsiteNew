@@ -1,6 +1,24 @@
 {
   "fields": [
     {
+      "key": "siteLogo",
+      "label": "Website logo",
+      "value": "",
+      "type": "image",
+      "limit": 1024,
+      "section": "Branding",
+      "group": ""
+    },
+    {
+      "key": "opening",
+      "label": "Opening animation",
+      "value": "on",
+      "type": "switch",
+      "limit": 3,
+      "section": "Branding",
+      "group": ""
+    },
+    {
       "key": "intro",
       "label": "Studio description",
       "value": "Event Experience Intelligence Studio",

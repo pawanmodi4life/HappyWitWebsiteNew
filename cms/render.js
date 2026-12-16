@@ -14,8 +14,9 @@ export function validate(data){
   valid(data && typeof data==='object','your content')
   const result={}
   for(const {key,type,limit,label,section} of fields){
-    const v=data[key],hint=section+' / '+label
+    const v=data[key]??(type==='image'||type==='switch'?initial[key]:undefined),hint=section+' / '+label
     valid(typeof v==='string'&&(type==='image'||v.trim())&&v.length<=limit,hint)
+    if(type==='switch')valid(['on','off'].includes(v),hint)
     if(type==='email')valid(/^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(v),hint)
     if(type==='phone')valid(/^\+?[0-9 ()-]+$/.test(v)&&/^\d{8,15}$/.test(v.replace(/\D/g,'')),hint)
     if(type==='number')valid(/^\d+$/.test(v),hint)
@@ -40,6 +41,7 @@ export function render(data){
   const yt=youtube(v.film)
   const org=nodes.find(n=>n['@type']==='Organization')
   Object.assign(org,{telephone:dial,email:v.email,sameAs:[v.li,v.ig]})
+  if(v.siteLogo)org.logo=new URL(v.siteLogo,'https://www.happywitevents.com/').href
   nodes.find(n=>n['@type']==='WebPage').name=v.title
   nodes.filter(n=>n['@type']==='Service').forEach((n,i)=>{
     const key='service'+i
@@ -57,6 +59,10 @@ export function render(data){
   nodes.find(n=>n['@type']==='FAQPage').mainEntity=v.faq.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))
   const html=Object.fromEntries(fields.map(f=>[f.key,escape(v[f.key])]))
   for(const f of fields.filter(f=>f.type==='lines'))html[f.key]=html[f.key].split('\n').filter(x=>x.trim()).map(x=>'<li>'+x+'</li>').join('')
+  html.brandMark=v.siteLogo
+    ?'<img class="site-wordmark" alt="HappyWit" fetchpriority="high" src="'+html.siteLogo+'">'
+    :'<svg viewBox="0 0 950 291" aria-hidden="true"><use href="#logo"/></svg>'
+  html.logoMode=v.siteLogo?'replacement':'original'
   html.dial=dial
   html.whatsapp=v.wa.replace(/\D/g,'')
   html.promise=v.promise===initial.promise?'Powered by <strong>Human Creativity.</strong><br>Enhanced by <strong>AI.</strong> Driven by <strong>Emotion.</strong>':html.promise.replaceAll('\n','<br>')
@@ -70,6 +76,7 @@ export function render(data){
     html[key+'Tag']='<img class="'+cls+'" src="'+html[key]+'" alt="'+alt+'" '+(key==='heroImage'?'':'loading="lazy"')+'>'
     return '{{'+key+'Tag}}'
   })
+  if(v.opening==='off')page=page.replace(/<!-- opening -->[\s\S]*?<!-- end opening -->/,'')
   if(yt)page=page.replace('<video controls','<video data-youtube="'+yt+'" controls').replace('src="{{film}}"','')
   return page.replace(/\{\{(\w+)\}\}/g,(_,key)=>html[key])
 }

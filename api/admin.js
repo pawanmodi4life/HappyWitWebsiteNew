@@ -67,6 +67,10 @@ export default async function handler(req,res){
     if(b.action==='preview')return res.json({html:render(b.content).replace('<script defer src="/studio/analytics.js"></script>','').replace('id="brief"','id="brief" inert')})
     const {data,etag}=await read('content.json')
     const state=data||{version:0,live:initial,draft:null,previous:null}
+    // Older drafts, live content and rollbacks predate the branding controls.
+    for(const key of ['live','draft','previous']){
+      if(state[key])state[key]={siteLogo:'',opening:'on',...state[key]}
+    }
     if(b.action==='load')return res.json({fields,state})
     check(b.version===state.version,'A newer version exists. Refresh before saving.',409)
     const now=new Date().toISOString()

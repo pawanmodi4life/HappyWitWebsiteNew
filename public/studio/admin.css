@@ -80,3 +80,13 @@ iframe{width:100%;height:calc(100% - 68px);border:0}
  #body{padding-top:24px}
  button{padding:10px 12px}
 }
+.logo-sample{margin:22px 0;min-height:170px;padding:26px;display:grid;place-items:center;background:#f7f9ff;border:1px dashed #b4c6e8;border-radius:14px}
+.logo-sample .brand,.panel .logo-sample img{max-width:100%;width:min(100%,300px);height:102px;margin:0;object-fit:contain}
+.panel details{margin-top:17px}
+.panel summary{cursor:pointer;font-size:14px;color:var(--blue);font-weight:bold}
+.opening-toggle{display:flex;align-items:center;gap:12px;cursor:pointer;border-top:1px solid var(--line);padding-top:25px;margin:26px 0 0;font-size:18px}
+.opening-toggle input{appearance:none;flex:none;width:46px;height:26px;cursor:pointer;border:0;border-radius:24px;padding:3px;background:#647491;margin:0}
+.opening-toggle input:checked{background:var(--blue)}
+.opening-toggle input:before{content:"";display:block;background:white;border-radius:50%;width:20px;height:20px}
+.opening-toggle input:checked:before{transform:translateX(20px)}
+.opening-toggle+p.muted{margin-top:9px}

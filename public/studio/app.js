@@ -273,3 +273,18 @@ if('IntersectionObserver' in window && Element.prototype.animate){
   },{threshold:.08});
   $$('.numbers,.offers article,.studio,#about h2,#process>div,#team h2,.faq-intro h2,#contact .split>div,#brief').forEach(el=>reveal.observe(el));
 }
+
+// Fall back to the deck wordmark if a remote replacement is unavailable.
+for(const mark of document.querySelectorAll('.site-wordmark')){
+  const restore=()=>{
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+    svg.setAttribute('viewBox','0 0 950 291')
+    const use=document.createElementNS(svg.namespaceURI,'use')
+    use.setAttribute('href','#logo')
+    svg.append(use)
+    mark.closest('.brand-opening')?.classList.replace('replacement','original')
+    mark.replaceWith(svg)
+  }
+  mark.addEventListener('error',restore,{once:true})
+  if(mark.complete&&!mark.naturalWidth)restore()
+}

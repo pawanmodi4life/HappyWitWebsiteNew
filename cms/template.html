@@ -26,8 +26,8 @@
 <link rel="icon" href="/studio/assets/mark.svg">
 <link rel="preload" href="/studio/assets/DMSans_700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/studio/assets/cred-01.webp" as="image">
-<link rel="stylesheet" href="/studio/style.css?v=2">
-<script defer src="/studio/app.js?v=2"></script>
+<link rel="stylesheet" href="/studio/style.css?v=3">
+<script defer src="/studio/app.js?v=3"></script>
 <script type="application/ld+json">{{schema}}</script>
 </head>
 <body>
@@ -45,9 +45,20 @@
 <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
 <symbol id="phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2q1 4 6 6l2-3 5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2Z"/></symbol>
 </defs></svg>
+<!-- opening -->
+<div class="brand-opening {{logoMode}}" aria-hidden="true">
+  <div class="opening-mark">
+    {{brandMark}}
+    <svg class="smile-trace" viewBox="0 0 950 291" fill="none">
+      <defs><linearGradient id="sunrise"><stop stop-color="#ff7935"/><stop offset=".55" stop-color="#7358dd"/><stop offset="1" stop-color="#145df8"/></linearGradient></defs>
+      <path pathLength="1" d="M25 149C145 283 348 336 547 196" stroke="url(#sunrise)" stroke-width="18" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div>
+<!-- end opening -->
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
-<a href="#home" class="brand" aria-label="HappyWit home"><svg viewBox="0 0 950 291"><use href="#logo"/></svg></a>
+<a href="#home" class="brand" aria-label="HappyWit home">{{brandMark}}</a>
 <nav aria-label="Main" id="navigation"><a href="#home" aria-current="location">Home</a><a href="#services">Services</a><a href="#about">About us</a><a href="#process">Our process</a><a href="#team">Team</a><a href="#questions">FAQs</a><a href="#contact">Contact</a></nav>
 <a href="https://wa.me/{{whatsapp}}?text=Hi%20HappyWit%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="button talk" aria-label="Let’s talk on WhatsApp"><svg class="icon" aria-hidden="true"><use href="#whatsapp"/></svg>Let’s talk</a>
 <button class="toggle round" aria-label="Open menu" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
@@ -256,7 +267,7 @@
 </form>
 </div></section>
 </main>
-<footer><div class="wrap"><a href="#home" class="brand" aria-label="HappyWit home"><svg viewBox="0 0 950 291"><use href="#logo"/></svg></a><span>© 2026 HappyWit Events</span><strong>{{tag}}</strong></div></footer>
+<footer><div class="wrap"><a href="#home" class="brand" aria-label="HappyWit home">{{brandMark}}</a><span>© 2026 HappyWit Events</span><strong>{{tag}}</strong></div></footer>
 <dialog id="profile" aria-labelledby="person-name">
 <button type="button" class="round dismiss" autofocus aria-label="Close profile"><svg class="icon"><use href="#close"/></svg></button>
 <div class="profile-layout">
