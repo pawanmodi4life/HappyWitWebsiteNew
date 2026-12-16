@@ -5,8 +5,8 @@ export const releases=[
     url:'https://www.einpresswire.com/article/958599036/happywit-announces-integrated-event-experience-support-for-brands-and-agencies',
     title:'From the first brief to the live show',
     summary:'HappyWit brings event design, production and show calling together for brands and agency partners.',
-    image:'https://www.happywitevents.com/api/media?file=04713399a17e02edc5cb0622a6bafb28e0d47c96.png',
-    alt:'A camera crew films a speaker as guests meet and visit a product display.',
+    image:'https://www.happywitevents.com/studio/press/live-show.webp',
+    alt:'A show caller presses a cue button as a stage blueprint becomes a lit stage with an orange star.',
     body:`A product launch can look convincing in a presentation and still leave the production team with a difficult question. When the product appears, will everyone in the room be able to see it?
 
 That is the kind of decision HappyWit wants to bring forward. In its November announcement, the New Delhi studio outlined how it works with brand teams and event agencies to plan the space, the screen content and the live show together.
@@ -21,8 +21,8 @@ HappyWit’s team connects that early planning with 3D visualisation, presentati
     url:'https://www.issuewire.com/meet-happywit-bringing-human-creativity-ai-and-emotion-to-brand-experiences-1879079070488629',
     title:'Where human creativity, AI and emotion meet',
     summary:'HappyWit introduces its creative process and how it measures what guests take away from an event.',
-    image:'https://www.happywitevents.com/api/media?file=a4752bd902b236f858478aac478c59cb3035b942.png',
-    alt:'A HappyWit designer presents a visual identity for a conference stage and an exhibition stand.',
+    image:'https://www.happywitevents.com/studio/press/creative-ai.webp',
+    alt:'A designer with a pencil and a small robot create a glowing orange heart together.',
     body:`What should someone remember the morning after an event? For a product team, it might be the one feature a visitor can now explain to a colleague. For an employee, it might be the moment their contribution was recognised.
 
 HappyWit’s October introduction describes how that question guides the New Delhi studio’s creative work. Led on the creative side by Pawan Modi, the team starts with the people in the room and the reason they are there. AI helps the team explore visual directions and compare layouts before the designers and producers choose what to build.
@@ -33,6 +33,16 @@ The studio calls the last part Return on Experiences (ROX). A product demonstrat
   }
 ]
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+// Replace only the two original, reused site illustrations in older CMS records.
+const originalArt=['https://www.happywitevents.com/api/media?file=04713399a17e02edc5cb0622a6bafb28e0d47c96.png','https://www.happywitevents.com/api/media?file=a4752bd902b236f858478aac478c59cb3035b942.png']
+export function pressCovers(items){
+  if(!Array.isArray(items))return items
+  return items.map(item=>{
+    const i=originalArt.indexOf(item?.image)
+    if(i<0||releases[i].slug!==item.slug)return item
+    return {...item,image:releases[i].image,alt:releases[i].alt}
+  })
+}
 export function validateNews(items){
   const seen=new Set()
   const check=(ok,label)=>{if(!ok)throw Object.assign(new Error('Please check Newsroom / '+label+'.'),{http:400})}
@@ -58,7 +68,11 @@ export const latest=v=>[...v.news].sort((a,b)=>b.date.localeCompare(a.date))
 const art=(v,r)=>new URL(r.image||v.socialImage||'/studio/assets/cred-01.webp',v.canonical).href
 const when=r=>new Date(r.date+'T00:00:00Z').toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})
 const stamp=r=>`<div class="news-meta"><span>${esc(r.source)}</span><time datetime="${r.date}">${when(r)}</time></div>`
-const picture=(v,r,lazy=true)=>`<div class="news-art"><img src="${esc(r.image||art(v,r))}" alt="${esc(r.alt||r.title)}" ${lazy?'loading="lazy"':''}></div>`
+const picture=(v,r,lazy=true)=>{
+  const cover=releases.some(item=>item.image===r.image)
+  const src=cover?new URL(r.image).pathname:r.image||art(v,r)
+  return `<div class="news-art${cover?' news-cover':''}"><img src="${esc(src)}" alt="${esc(r.alt||r.title)}" ${lazy?'loading="lazy"':''}></div>`
+}
 const original=r=>`<a class="source-link" data-press="original" data-release="${r.slug}" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" aria-label="Read original press release on ${esc(r.source)} (opens in a new tab)">Read press release <span aria-hidden="true">↗</span></a>`
 function card(v,r,level){
   const href='/newsroom/'+r.slug
@@ -89,7 +103,7 @@ export function newsPage(v,slug,org,site,html){
   const title=r?r.title:'Newsroom'
   const pageTitle=title+' | '+v.orgName
   const desc=r?r.summary:indexDesc
-  const image=r?art(v,r):new URL(v.socialImage||'/studio/assets/cred-01.webp',v.canonical).href
+  const image=r?art(v,r):list.length?art(v,list[0]):new URL(v.socialImage||'/studio/assets/cred-01.webp',v.canonical).href
   const graph=[org,site]
   const parent={'@id':site['@id']},author={'@id':org['@id']}
   const common={url,name:title,description:desc,inLanguage:'en-IN',isPartOf:parent,publisher:author,image}
@@ -98,7 +112,7 @@ export function newsPage(v,slug,org,site,html){
   const crumbs=[['Home',v.canonical],['Newsroom',base]]
   if(r)crumbs.push([title,url])
   graph.push({'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))})
-  Object.assign(html,{title:esc(pageTitle),socialTitle:esc(pageTitle),desc:esc(desc),socialDesc:esc(desc),canonical:esc(url),shareURL:esc(image),socialAlt:esc(r?(r.alt||title):(v.socialAlt||title)),schema:JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')})
+  Object.assign(html,{title:esc(pageTitle),socialTitle:esc(pageTitle),desc:esc(desc),socialDesc:esc(desc),canonical:esc(url),shareURL:esc(image),socialAlt:esc((r||list[0])?.alt||v.socialAlt||title),schema:JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')})
   if(!r)return `<div class="wrap news-space news-index"><p class="eyebrow">HappyWit Events</p><h1>News<em>room.</em></h1><p class="news-deck">Press releases and announcements from our studio.</p><div class="news-grid">${list.map(item=>card(v,item,2)).join('')||'<p>There are no press releases at the moment.</p>'}</div></div>`
   const next=list[(list.indexOf(r)+1)%list.length]
   return `<article class="wrap news-story">

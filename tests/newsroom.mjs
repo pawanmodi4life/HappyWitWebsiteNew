@@ -19,7 +19,8 @@ for(const r of news){
   for(const page of [archive,home,html]){
     assert(!page.includes('undefined')&&!page.includes('{{'))
     assert(page.includes(r.url))
-    assert(page.includes(r.image))
+    assert(page.includes('src="'+new URL(r.image).pathname+'"'))
+    assert(page.includes('news-art news-cover'))
   }
   assert(html.includes('rel="canonical" href="'+url+'"'))
   const article=graph(html).find(n=>n['@type']==='Article')
@@ -40,3 +41,10 @@ assert.equal(render({...initial,news:[]},news[0].slug),null)
 assert.equal(render(initial,'missing-story'),null)
 for(const invalid of [{url:'javascript:alert(1)'},{slug:news[0].slug},{date:'2026-02-29'},{image:'data:anything'},{slug:'../test'}])assert.throws(()=>validate({...initial,news:[...news,{...extra,...invalid}]}))
 console.log('Newsroom rendering, validation, publication dates, links and search files passed')
+
+assert.notEqual(news[0].image,news[1].image)
+const older=news.map((r,i)=>({...r,image:['https://www.happywitevents.com/api/media?file=04713399a17e02edc5cb0622a6bafb28e0d47c96.png', 'https://www.happywitevents.com/api/media?file=a4752bd902b236f858478aac478c59cb3035b942.png'][i]}))
+assert.deepEqual(withDefaults({...initial,news:older}).news,news)
+const custom={...news[0],image:'https://example.org/new.webp',alt:'Custom artwork'}
+assert.deepEqual(validate({...initial,news:[custom]}).news[0],custom)
+console.log('Distinct cover artwork, legacy upgrade and CMS image overrides passed')

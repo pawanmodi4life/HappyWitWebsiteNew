@@ -1,4 +1,4 @@
-import {releases,validateNews,newsPage,spotlight} from './newsroom.js'
+import {releases,pressCovers,validateNews,newsPage,spotlight} from './newsroom.js'
 import {populate} from './search-copy.js'
 import {settings,updateGraph,publicImage,poster} from './discovery.js'
 import {readFileSync} from 'node:fs'
@@ -13,7 +13,7 @@ export {fields}
 const original={news:releases,...Object.fromEntries(fields.map(f=>[f.key,f.value])),faq}
 export const initial=populate(original,original)
 const defaults=Object.fromEntries(settings.map(f=>[f.key,initial[f.key]]))
-export const withDefaults=data=>({ ...defaults,news:releases,siteLogo:'',opening:'on',...populate(data,original) })
+export const withDefaults=data=>({ ...defaults,siteLogo:'',opening:'on',...populate(data,original),news:pressCovers(data.news===undefined?releases:data.news) })
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const valid=(yes,label)=>{if(!yes)throw Object.assign(new Error('Please check '+label+'.'),{http:400})}
 function youtube(v){

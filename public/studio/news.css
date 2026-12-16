@@ -76,3 +76,11 @@
  .news-page .news-space,.news-story{animation:news-in .48s ease-out}
  @keyframes news-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 }
+
+/* The original press covers fill the frame at their native aspect ratio. */
+.news-art.news-cover,.news-hero .news-cover{aspect-ratio:2}
+.news-cover:before,.news-cover:after{display:none}
+.news-cover img{inset:0;width:100%;height:100%;object-fit:cover;filter:none}
+@media(prefers-reduced-motion:no-preference){
+  .press-card:hover .news-cover img{transform:scale(1.025)}
+}
