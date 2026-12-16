@@ -1,3 +1,4 @@
+import {releases,validateNews,newsPage,spotlight} from './newsroom.js'
 import {populate} from './search-copy.js'
 import {settings,updateGraph,publicImage,poster} from './discovery.js'
 import {readFileSync} from 'node:fs'
@@ -9,10 +10,10 @@ for(const f of fields){
 }
 fields.push(...settings)
 export {fields}
-const original={...Object.fromEntries(fields.map(f=>[f.key,f.value])),faq}
+const original={news:releases,...Object.fromEntries(fields.map(f=>[f.key,f.value])),faq}
 export const initial=populate(original,original)
 const defaults=Object.fromEntries(settings.map(f=>[f.key,initial[f.key]]))
-export const withDefaults=data=>({ ...defaults,siteLogo:'',opening:'on',...populate(data,original) })
+export const withDefaults=data=>({ ...defaults,news:releases,siteLogo:'',opening:'on',...populate(data,original) })
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const valid=(yes,label)=>{if(!yes)throw Object.assign(new Error('Please check '+label+'.'),{http:400})}
 function youtube(v){
@@ -50,9 +51,10 @@ export function validate(data){
     valid(typeof q==='string'&&q.trim()&&q.length<=250&&typeof a==='string'&&a.trim()&&a.length<=2000&&typeof topics==='string'&&/^(planning|events|exhibitions)( (planning|events|exhibitions)){0,2}$/.test(topics),'FAQ '+(i+1))
     return {q:q.trim(),a:a.trim(),topics}
   })
+  result.news=validateNews(data.news)
   return result
 }
-export function render(data){
+export function render(data,slug=null){
   const v=validate(data)
   const graph=structuredClone(schema)
   const nodes=graph['@graph']
@@ -99,6 +101,24 @@ export function render(data){
   if(v.aboutTitle===initial.aboutTitle)html.aboutTitle='It starts with <em>people.</em>'
   html.questions=v.faq.map((f,i)=>'<details name="common-questions" data-topics="'+f.topics+'"'+(i?'':' open')+'><summary>'+escape(f.q)+'<span class="faq-plus" aria-hidden="true"></span></summary><p>'+escape(f.a)+'</p></details>').join('\n')
   html.schema=JSON.stringify(graph).replaceAll('<','\\u003c')
+  html.newsNav=v.news.length?'<a href="#newsroom">Newsroom</a>':''
+  html.spotlight=slug===null?spotlight(v):''
+  if(slug!==null){
+    const content=newsPage(v,slug,org,nodes.find(n=>n['@type']==='WebSite'),html)
+    if(content===null)return null
+    html.newsNav='<a href="/newsroom" aria-current="page">Newsroom</a>'
+    html.newsContent=content
+    return source
+      .replace(/<!-- opening -->[\s\S]*?<!-- end opening -->/,'')
+      .replace('<script defer src="/studio/app.js?v=3"></script>','')
+      .replace('<body>','<body class="news-page">')
+      .replace(/<main id="main">[\s\S]*?<\/main>/,'<main id="main">{{newsContent}}</main>')
+      .replace(/<dialog id="profile"[\s\S]*/,'</body></html>')
+      .replace(' aria-current="location"','')
+      .replace(/href="#(home|services|about|process|team|questions|contact)"/g,'href="/#$1"')
+      .replace('property="og:type" content="website"',slug?'property="og:type" content="article"':'property="og:type" content="website"')
+      .replace(/\{\{(\w+)\}\}/g,(_,key)=>html[key])
+  }
   let page=source.replace(/\{\{#(\w+)\}\}([\s\S]*?)\{\{\/\1\}\}/g,(_,key,original)=>{
     if(!v[key])return original
     const cls=key==='heroImage'?'stage':key.startsWith('service')?'scene':key.endsWith('Card')?'leader-art':key.endsWith('Photo')?'':'cms-image'

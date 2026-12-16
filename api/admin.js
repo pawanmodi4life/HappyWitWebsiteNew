@@ -71,7 +71,7 @@ export default async function handler(req,res){
       const graph=JSON.parse(head.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])
       return res.json({files:{'Structured data':JSON.stringify(graph,null,2),'Meta tags':head.slice(head.indexOf('<title>'),head.indexOf('<script defer')),...documents(content)}})
     }
-    if(b.action==='preview')return res.json({html:render(b.content).replace('<script defer src="/studio/analytics.js"></script>','').replace('id="brief"','id="brief" inert')})
+    if(b.action==='preview')return res.json({html:render(b.content,typeof b.release==='string'?b.release:null)?.replace('<script defer src="/studio/analytics.js"></script>','').replace('id="brief"','id="brief" inert')})
     const {data,etag}=await read('content.json')
     const state=data||{version:0,live:initial,draft:null,previous:null}
     // Older drafts, live content and rollbacks predate the branding controls.

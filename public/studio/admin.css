@@ -114,3 +114,12 @@ iframe{width:100%;height:calc(100% - 68px);border:0}
 #inspect .heading{margin-bottom:12px}
 #output{color:#d5ebff;background:#0e182e;border-radius:12px;padding:18px;font:14px/1.65 monospace;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;height:52svh}
 @media(max-width:700px){.sample-grid{grid-template-columns:100%;gap:20px}.share-card img{max-height:180px}.panel .opening-toggle{font-size:16px}}
+
+.panel details.release-edit{margin:0}
+.release-edit summary{list-style:none;position:relative;padding-right:34px}
+.release-edit summary::-webkit-details-marker{display:none}
+.release-edit summary:after{position:absolute;top:0;right:0;content:'+';font-size:24px;font-weight:400}
+.release-edit[open] summary:after{content:'−'}
+.release-edit summary strong{font-size:20px;line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
+.release-edit summary span{display:block;margin-top:6px}
+.release-edit[open] summary{border-bottom:1px solid var(--line);padding-bottom:16px}

@@ -48,7 +48,7 @@ async function openEditor(){
   state=loaded.state;fields=loaded.fields;content=structuredClone(state.draft||state.live)
   $('#gate').hidden=true;$('#workspace').hidden=false
   $('nav').replaceChildren();$('#sections').replaceChildren()
-  const sections=[...new Set([...fields.map(f=>f.section).filter(n=>!discoverySections.includes(n)),...discoverySections]),'Enquiries']
+  const sections=[...new Set([...fields.map(f=>f.section).filter(n=>!discoverySections.includes(n)),'Newsroom',...discoverySections]),'Enquiries']
   for(const item of sections){
     if(item==='SEO')$('nav').append(make('small','Search visibility','nav-title'))
     const caption=({SEO:'SEO · Search',AEO:'AEO · FAQs',GEO:'GEO · AI search'})[item]||item
@@ -59,7 +59,7 @@ async function openEditor(){
   }
   $('#sections').onchange=e=>show(e.target.value)
   const requested=location.hash.slice(1).toUpperCase()
-  show(discoverySections.includes(requested)?requested:section)
+  show(requested==='NEWSROOM'?'Newsroom':discoverySections.includes(requested)?requested:section)
 }
 function status(){
   $('#state').textContent=dirty?'Unsaved changes':state.draft?'Draft saved':state.published?'Live · '+date(state.published):'Live website'
@@ -86,7 +86,7 @@ function openingControl(f,box){
   box.append(wrap,make('p','Play a short logo reveal when the homepage opens. Select Preview to watch it. People who prefer reduced motion skip the animation.','muted'))
 }
 
-function picture(f,box){
+function picture(f,box,target=content){
   const logo=f.key==='siteLogo'
   const row=make('div','','row'),choose=make('input'),image=make('img')
   choose.type='file';choose.accept='image/jpeg,image/png,image/webp';choose.hidden=true
@@ -97,13 +97,13 @@ function picture(f,box){
     box.append(make('h2','Website logo'),make('p','One logo appears in the header, footer and opening animation. A wide image with a transparent background works best.','muted'),sample)
   }
   const refresh=()=>{
-    const src=content[f.key]
+    const src=target[f.key]
     image.hidden=!/^(https:\/\/|\/api\/media\?file=)/.test(src)
     if(!image.hidden)image.src=src;else image.removeAttribute('src')
     if(logo)sample.querySelector('svg').style.display=image.hidden?'block':'none'
   }
-  const field=input(logo?'Logo URL or uploaded image path':f.label,content[f.key],f.type,f.limit,v=>{content[f.key]=v;refresh()})
-  const set=v=>{field.querySelector('input').value=v;content[f.key]=v;changed();refresh()}
+  const field=input(logo?'Logo URL or uploaded image path':f.label,target[f.key],f.type,f.limit,v=>{target[f.key]=v;refresh()})
+  const set=v=>{field.querySelector('input').value=v;target[f.key]=v;changed();refresh()}
   const title=logo?'Upload logo':'Upload image'
   const upload=button(title,()=>choose.click(),logo?'primary':'')
   choose.onchange=async()=>{
@@ -126,13 +126,68 @@ function picture(f,box){
       msg('Image uploaded. Save the draft or publish your changes.')
     }catch(e){msg(e.message)}finally{upload.textContent=title;upload.disabled=false;if(logo)$('#tools').inert=false}
   }
-  row.append(choose,upload,button('Use original',()=>set('')),make('span','PNG, JPG or WebP · 2 MB maximum','muted'))
+  row.append(choose,upload,button(target===content?'Use original':'Use site default',()=>set('')),make('span','PNG, JPG or WebP · 2 MB maximum','muted'))
   if(logo){
     const more=make('details')
     more.append(make('summary','Image link'),field)
     box.append(row,more)
   }else box.append(field,image,row)
   refresh()
+}
+function newsroomEditor(){
+  const list=content.news
+  const intro=panel('Press releases')
+  intro.append(make('p','The homepage and newsroom show the newest releases first. Save a draft to keep changes private. Publish updates the whole website.','muted'))
+  const row=make('div','','row')
+  const add=button('Add release',()=>{
+    if(list.length>=40)return msg('The newsroom holds up to 40 releases.')
+    list.unshift({title:'',date:'',source:'',url:'',slug:'',summary:'',body:'',image:'',alt:''})
+    changed()
+    show('Newsroom',false)
+    $('#content .release-edit input')?.focus()
+  },'primary')
+  row.append(add,button('Preview newsroom',()=>save('preview','')))
+  intro.append(row)
+  const slugify=t=>t.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').slice(0,96).replace(/^-|-$/g,'')
+  for(const item of list){
+    const box=panel('')
+    const edit=make('details','','release-edit')
+    const caption=make('summary')
+    const name=make('strong'),byline=make('span','','muted')
+    caption.append(name,byline)
+    const update=()=>{
+      name.textContent=item.title||'New press release'
+      byline.textContent=[item.source,item.date].filter(Boolean).join('  ·  ')
+    }
+    update()
+    edit.open=!item.title
+    edit.append(caption)
+    box.append(edit)
+    let auto=!item.slug
+    const field=(key,label,kind,limit,after=()=>{})=>input(label,item[key],kind,limit,value=>{item[key]=value;update();after(value)})
+    const slug=field('slug','Page address after /newsroom/','text',96,()=>{auto=false})
+    const title=field('title','Headline','text',150,value=>{
+      if(auto){item.slug=slugify(value);slug.querySelector('input').value=item.slug}
+    })
+    const published=field('date','Original publication date','text',10)
+    published.querySelector('input').type='date'
+    const link=field('url','Original press release URL','text',1200)
+    link.querySelector('input').type='url'
+    const body=field('body','Story on the HappyWit website','area',8000)
+    body.querySelector('textarea').rows=10
+    edit.append(title,published,field('source','Distribution service','text',80),link,slug,
+      make('p','Use lowercase letters, numbers and hyphens. Changing this after publication breaks the old link.','muted help'),
+      field('summary','Summary for cards and social sharing','area',320),body,
+      make('p','Separate paragraphs with a blank line. The story links to the original release.','muted help'))
+    picture({key:'image',label:'Cover image URL or uploaded image path',type:'image',limit:1024},edit,item)
+    edit.append(field('alt','Image description','text',240))
+    const actions=make('div','','row')
+    actions.append(button('Preview story',()=>save('preview',item.slug||' ')),button('Remove release',()=>{
+      if(!confirm('Remove this release from the draft? Publishing will also remove its public page.'))return
+      list.splice(list.indexOf(item),1);changed();show('Newsroom',false)
+    },'danger'))
+    edit.append(actions)
+  }
 }
 const discoverySections=['SEO','AEO','GEO']
 const headings={SEO:'Search and sharing',AEO:'Answers and FAQs',GEO:'AI and business details'}
@@ -319,19 +374,21 @@ function show(name,scroll=true){
     else box.append(input(f.label,content[f.key],f.type,f.limit,v=>content[f.key]=v))
     if(f.key==='email')box.append(make('p','This changes the public contact link. Form notifications still go to hello@happywitevents.com.','muted'))
   }
+  if(name==='Newsroom')newsroomEditor()
   if(name==='AEO')faqEditor()
   const restore=(copy,what)=>{if(confirm('Replace the entire working draft with '+what+'? The public site will stay unchanged until you publish.')){content=structuredClone(copy);changed();show(name)}}
   if(state.previous)$('#restore').append(button('Load previous version',()=>restore(state.previous,'the previous published version')))
   $('#restore').append(button('Reload live content',()=>restore(state.live,'the current live version')))
 }
-async function save(action){
+async function save(action,release=null){
   if(busy||action==='publish'&&!confirm('Publish the entire draft to happywitevents.com?'))return
   if(action==='publish'&&content.indexing==='off'&&state.live.indexing!=='off'&&!confirm('Search indexing is off. Publishing will request removal of the homepage from search results. Continue?'))return
   busy=true
   $('#workspace').inert=true
   try{
-    const result=await api(action,{content,version:state.version})
+    const result=await api(action,{content,version:state.version,release})
     if(action==='preview'){
+      if(!result.html)throw Error('Enter the headline and page address before previewing.')
       $('#viewer iframe').srcdoc=result.html
       $('#viewer').showModal()
     }else{

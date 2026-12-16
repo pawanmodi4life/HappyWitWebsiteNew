@@ -1,3 +1,4 @@
+import {latest} from './newsroom.js'
 export const home='https://www.happywitevents.com/'
 export const poster=home+'images/hero/home-video-poster.webp'
 export const settings=[]
@@ -94,7 +95,9 @@ export function documents(v){
   if(v.aiSearch==='off')bots.push('','User-agent: OAI-SearchBot','Disallow: /')
   if(v.aiTraining==='off')bots.push('','User-agent: GPTBot','Disallow: /')
   bots.push('','Sitemap: '+root+'sitemap.xml','')
-  const loc=v.indexing==='on'?'  <url><loc>'+root+'</loc></url>\n':''
+  const news=latest(v)
+  const urls=[root,root+'newsroom',...news.map(r=>root+'newsroom/'+r.slug)]
+  const loc=v.indexing==='on'?urls.map(url=>'  <url><loc>'+url+'</loc></url>\n').join(''):''
   const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+loc+'</urlset>\n'
   const line=s=>s.replace(/\s+/g,' ').trim()
   const text=['# '+line(v.orgName), '', '> '+line(v.orgDescription),'',root,
@@ -106,6 +109,10 @@ export function documents(v){
   text.push('','## Questions and answers',root+'#questions')
   if(v.answerIntro)text.push(line(v.answerIntro))
   for(const item of v.faq)text.push('','### '+line(item.q),line(item.a))
+  if(news.length){
+    text.push('','## Press releases',root+'newsroom')
+    for(const r of news)text.push('- '+r.date+' · '+line(r.title)+' — '+line(r.summary),root+'newsroom/'+r.slug,'Original release via '+line(r.source)+' — '+r.url)
+  }
   text.push('','## Contact',root+'#contact',v.email,v.phone,...profiles(v),'')
   return {'robots.txt':bots.join('\n'),'sitemap.xml':sitemap,'llms.txt':v.aiSummary==='on'?text.join('\n'):''}
 }

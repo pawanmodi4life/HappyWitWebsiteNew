@@ -8,9 +8,20 @@
     },
     "api/discovery.js": {
       "includeFiles": "cms/*"
+    },
+    "api/newsroom.js": {
+      "includeFiles": "cms/*"
     }
   },
   "routes": [
+    {
+      "src": "/newsroom/?",
+      "dest": "/api/newsroom"
+    },
+    {
+      "src": "/newsroom/([a-z0-9-]+)/?",
+      "dest": "/api/newsroom?slug=$1"
+    },
     {
       "src": "/(robots\\.txt|sitemap\\.xml|llms\\.txt)",
       "dest": "/api/discovery?file=$1"
