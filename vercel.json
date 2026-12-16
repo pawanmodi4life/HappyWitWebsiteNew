@@ -1,11 +1,30 @@
 {
   "functions": {
-    "api/site.js": {"includeFiles": "cms/*"},
-    "api/admin.js": {"includeFiles": "cms/*"}
+    "api/site.js": {
+      "includeFiles": "cms/*"
+    },
+    "api/admin.js": {
+      "includeFiles": "cms/*"
+    },
+    "api/discovery.js": {
+      "includeFiles": "cms/*"
+    }
   },
   "routes": [
-    {"src":"/admin/?","dest":"/admin.html"},
-    {"src":"/(?:index\\.html)?","dest":"/api/site"},
-    {"handle":"filesystem"}
+    {
+      "src": "/(robots\\.txt|sitemap\\.xml|llms\\.txt)",
+      "dest": "/api/discovery?file=$1"
+    },
+    {
+      "src": "/admin/?",
+      "dest": "/admin.html"
+    },
+    {
+      "src": "/(?:index\\.html)?",
+      "dest": "/api/site"
+    },
+    {
+      "handle": "filesystem"
+    }
   ]
 }

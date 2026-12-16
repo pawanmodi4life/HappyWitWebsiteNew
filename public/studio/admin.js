@@ -48,18 +48,23 @@ async function openEditor(){
   state=loaded.state;fields=loaded.fields;content=structuredClone(state.draft||state.live)
   $('#gate').hidden=true;$('#workspace').hidden=false
   $('nav').replaceChildren();$('#sections').replaceChildren()
-  const sections=[...new Set(fields.map(f=>f.section)),'Enquiries']
+  const sections=[...new Set([...fields.map(f=>f.section).filter(n=>!discoverySections.includes(n)),...discoverySections]),'Enquiries']
   for(const item of sections){
-    $('nav').append(button(item,()=>show(item)))
-    $('#sections').add(new Option(item,item))
+    if(item==='SEO')$('nav').append(make('small','Search visibility','nav-title'))
+    const caption=({SEO:'SEO · Search',AEO:'AEO · FAQs',GEO:'GEO · AI search'})[item]||item
+    const b=button(caption,()=>show(item))
+    b.value=item
+    $('nav').append(b)
+    $('#sections').add(new Option(caption,item))
   }
   $('#sections').onchange=e=>show(e.target.value)
-  show(section)
+  const requested=location.hash.slice(1).toUpperCase()
+  show(discoverySections.includes(requested)?requested:section)
 }
 function status(){
   $('#state').textContent=dirty?'Unsaved changes':state.draft?'Draft saved':state.published?'Live · '+date(state.published):'Live website'
 }
-function changed(){dirty=true;status()}
+function changed(){dirty=true;status();refreshPreview()}
 function input(label,val,kind,limit,update){
   const wrap=make('label',label)
   const n=make(['area','lines'].includes(kind)?'textarea':'input')
@@ -129,6 +134,105 @@ function picture(f,box){
   }else box.append(field,image,row)
   refresh()
 }
+const discoverySections=['SEO','AEO','GEO']
+const headings={SEO:'Search and sharing',AEO:'Answers and FAQs',GEO:'AI and business details'}
+const intros={
+  SEO:'Control how the homepage appears in search and when someone shares a link. The previews below are examples.',
+  AEO:'Write answers in the words your customers use. The same answers appear on the website and in FAQ structured data when enabled.',
+  GEO:'Give AI search tools consistent public facts about HappyWit. The business profile also uses your logo, services and contact links.'
+}
+function discoveryHeader(name){
+  const tabs=make('div','','search-tabs')
+  for(const page of discoverySections){
+    const b=button(page,()=>show(page))
+    b.setAttribute('aria-pressed',String(page===name))
+    tabs.append(b)
+  }
+  $('#content').append(tabs,make('p',intros[name],'section-help'))
+  $('#extras').append(button('Inspect draft',inspectDraft))
+  if(name==='GEO'){
+    const box=panel('Connected information')
+    const row=make('div','','row')
+    for(const title of ['Branding','Services','Contact'])row.append(button('Edit '+title.toLowerCase(),()=>show(title)))
+    box.append(make('p',[content.email,content.phone].join('  ·  '),'muted'),row)
+  }
+  if(name==='SEO'){
+    const box=panel('')
+    box.className+=' sample-grid'
+    const listing=make('div'),card=make('div','','share-card')
+    listing.append(make('small','Search preview'),make('span','','preview-url'),make('div','','preview-title'),make('div','','preview-desc'))
+    const thumb=make('img')
+    thumb.alt=''
+    card.append(thumb,make('div','','share-title'),make('div','','share-desc'))
+    box.append(listing,card)
+    refreshPreview()
+  }
+}
+function refreshPreview(){
+  if(section!=='SEO'||!$('.preview-title'))return
+  $('.preview-url').textContent=content.indexing==='off'?'Indexing is off':content.canonical
+  $('.preview-title').textContent=content.title
+  $('.preview-desc').textContent=content.desc
+  $('.share-title').textContent=content.socialTitle||content.title
+  $('.share-desc').textContent=content.socialDesc||content.desc
+  const image=$('.share-card img')
+  const src=content.socialImage||'/images/hero/home-video-poster.webp'
+  if(/^(https:\/\/|\/api\/media\?file=|\/images\/)/.test(src)&&image.getAttribute('src')!==src)image.src=src
+}
+function discoveryField(f,box){
+  const help=f.hint?make('p',f.hint,'muted help'):null
+  if(f.type==='image'){
+    box.append(make('h3',f.label))
+    if(help)box.append(help)
+    picture(f,box)
+    return
+  }
+  if(f.type==='switch'){
+    const wrap=make('label','','opening-toggle')
+    const n=make('input')
+    n.type='checkbox';n.checked=content[f.key]==='on'
+    n.onchange=()=>{content[f.key]=n.checked?'on':'off';changed()}
+    wrap.append(n,make('span',f.label))
+    box.append(wrap)
+  }else if(f.choices){
+    const label=make('label',f.label),select=make('select')
+    for(const item of f.choices)select.add(new Option(item,item))
+    select.value=content[f.key]
+    select.onchange=()=>{content[f.key]=select.value;changed()}
+    label.append(select);box.append(label)
+  }else{
+    const count=make('span','','char-count')
+    const meter=['title','desc','socialTitle','socialDesc','answerIntro','orgDescription'].includes(f.key)
+    const setCount=()=>{count.textContent=content[f.key].length+' / '+f.limit}
+    const row=input(f.label,content[f.key],f.type,f.limit,v=>{
+      content[f.key]=f.type==='country'?v.toUpperCase():v
+      setCount()
+    })
+    if(f.type==='date')row.querySelector('input').type='date'
+    if(f.type==='seconds')row.querySelector('input').inputMode='numeric'
+    if(f.type==='country')row.querySelector('input').style.textTransform='uppercase'
+    if(meter){setCount();row.prepend(count)}
+    box.append(row)
+  }
+  if(help)box.append(help)
+}
+async function inspectDraft(){
+  if(busy)return
+  busy=true
+  try{
+    const {files}=await api('inspect',{content})
+    const dialog=$('#inspect')
+    const select=$('#file-type')
+    select.replaceChildren()
+    for(const key of Object.keys(files))select.add(new Option(key,key))
+    select.onchange=()=>{$('#output').textContent=files[select.value]||'This public file is switched off.';$('#output').scrollTop=0}
+    select.value={SEO:'Meta tags',AEO:'Structured data',GEO:'llms.txt'}[section]
+    select.onchange()
+    dialog.showModal()
+  }catch(e){msg(e.message)}finally{busy=false}
+}
+$('#done').onclick=()=>$('#inspect').close()
+
 function panel(title){
   const box=make('section','','panel')
   if(title)box.append(make('h2',title))
@@ -136,11 +240,14 @@ function panel(title){
   return box
 }
 function faqEditor(){
+  const bar=make('div','','faq-actions')
+  bar.append(make('h2','Questions · '+content.faq.length))
+  $('#content').append(bar)
   const items=content.faq
-  $('#extras').append(button('Add question',()=>{
+  bar.append(button('Add question',()=>{
     if(items.length>=50)return msg('You can publish up to 50 questions.')
-    items.unshift({q:'',a:'',topics:'planning'});changed();show('FAQs')
-    $('#content section:nth-child(2) input')?.focus()
+    items.unshift({q:'',a:'',topics:'planning'});changed();show('AEO')
+    $('.faq-actions + section input')?.focus()
   }))
   items.forEach((item,i)=>{
     const box=panel('Question '+(i+1))
@@ -150,10 +257,10 @@ function faqEditor(){
     if(!Array.from(sel.options).some(o=>o.value===item.topics))sel.add(new Option(item.topics,item.topics))
     sel.value=item.topics;sel.onchange=()=>{item.topics=sel.value;changed()};label.append(sel);box.append(label)
     const row=make('div','','row')
-    const move=at=>{items.splice(at,0,items.splice(i,1)[0]);changed();show('FAQs',false)}
+    const move=at=>{items.splice(at,0,items.splice(i,1)[0]);changed();show('AEO',false)}
     if(i)row.append(button('Move up',()=>move(i-1)))
     if(i<items.length-1)row.append(button('Move down',()=>move(i+1)))
-    if(items.length>1)row.append(button('Remove',()=>{if(confirm('Remove this question from the draft?')){items.splice(i,1);changed();show('FAQs',false)}},'danger'))
+    if(items.length>1)row.append(button('Remove',()=>{if(confirm('Remove this question from the draft?')){items.splice(i,1);changed();show('AEO',false)}},'danger'))
     box.append(row)
   })
 }
@@ -186,8 +293,8 @@ async function loadInbox(cursor){
 function show(name,scroll=true){
   section=name
   if(scroll)window.scrollTo(0,0)
-  $('#sections').value=name;$('#title').textContent=name
-  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-current',String(b.textContent===name))
+  $('#sections').value=name;$('#title').textContent=headings[name]||name
+  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-current',String(b.value===name))
   for(const id of ['content','extras','restore'])$('#'+id).replaceChildren()
   $('#tools').hidden=name==='Enquiries'
   $('#kicker').textContent=name==='Enquiries'?'Private inbox':'Website content'
@@ -197,21 +304,29 @@ function show(name,scroll=true){
     loadInbox()
     return
   }
+  if(discoverySections.includes(name)){
+    $('#kicker').textContent=name
+    discoveryHeader(name)
+  }
   let last,box
-  for(const f of fields.filter(f=>f.section===name)){
+  const editing=fields.filter(f=>f.section===name)
+  if(name==='AEO')editing.sort((a,b)=>Number(a.key==='faqImage')-Number(b.key==='faqImage'))
+  for(const f of editing){
     if(f.group!==last){last=f.group;box=panel(last)}
-    if(f.type==='switch')openingControl(f,box)
+    if(discoverySections.includes(name))discoveryField(f,box)
+    else if(f.type==='switch')openingControl(f,box)
     else if(f.type==='image')picture(f,box)
     else box.append(input(f.label,content[f.key],f.type,f.limit,v=>content[f.key]=v))
     if(f.key==='email')box.append(make('p','This changes the public contact link. Form notifications still go to hello@happywitevents.com.','muted'))
   }
-  if(name==='FAQs')faqEditor()
+  if(name==='AEO')faqEditor()
   const restore=(copy,what)=>{if(confirm('Replace the entire working draft with '+what+'? The public site will stay unchanged until you publish.')){content=structuredClone(copy);changed();show(name)}}
   if(state.previous)$('#restore').append(button('Load previous version',()=>restore(state.previous,'the previous published version')))
   $('#restore').append(button('Reload live content',()=>restore(state.live,'the current live version')))
 }
 async function save(action){
   if(busy||action==='publish'&&!confirm('Publish the entire draft to happywitevents.com?'))return
+  if(action==='publish'&&content.indexing==='off'&&state.live.indexing!=='off'&&!confirm('Search indexing is off. Publishing will request removal of the homepage from search results. Continue?'))return
   busy=true
   $('#workspace').inert=true
   try{

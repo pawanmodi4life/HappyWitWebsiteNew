@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}}</title>
-    <meta name="description" content="{{desc}}" />
-    <link rel="canonical" href="https://www.happywitevents.com/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="HappyWit Events" />
-    <meta property="og:title" content="{{title}}" />
-    <meta property="og:description" content="{{desc}}" />
-    <meta property="og:url" content="https://www.happywitevents.com/" />
-<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1">
+<meta name="description" content="{{desc}}">
+<link rel="canonical" href="{{canonical}}">
+<meta name="robots" content="{{robots}}">
+{{verifyTags}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{orgName}}">
+<meta property="og:title" content="{{socialTitle}}">
+<meta property="og:description" content="{{socialDesc}}">
+<meta property="og:url" content="{{canonical}}">
 <meta property="og:locale" content="en_IN">
-<meta property="og:image" content="https://www.happywitevents.com/images/hero/home-video-poster.webp">
-<meta property="og:image:width" content="1920">
-<meta property="og:image:height" content="1080">
-<meta property="og:image:alt" content="A glowing pencil draws the opening line of HappyWit’s brand film">
+<meta property="og:image" content="{{shareURL}}">
+<meta property="og:image:alt" content="{{socialAlt}}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{title}}">
-<meta name="twitter:description" content="{{desc}}">
-<meta name="twitter:image" content="https://www.happywitevents.com/images/hero/home-video-poster.webp">
+<meta name="twitter:title" content="{{socialTitle}}">
+<meta name="twitter:description" content="{{socialDesc}}">
+<meta name="twitter:image" content="{{shareURL}}">
+<meta name="twitter:image:alt" content="{{socialAlt}}">
 <script defer src="/studio/analytics.js"></script>
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/studio/assets/mark.svg">
@@ -74,7 +74,7 @@
 </div>
 <div class="visual">
 <div class="rings"></div>
-{{#heroImage}}<svg class="stage" viewBox="940 318 1092 818" role="img" aria-label="A miniature HappyWit event with a live speaker, product showcase, networking guests and a production crew.">
+{{#heroImage}}<svg class="stage" viewBox="940 318 1092 818" role="img" aria-label="{{heroAlt}}">
 <defs><clipPath id="silhouette">
 <path d="M946 686Q957 663 978 668Q968 648 947 650Q960 633 979 640Q1008 643 1010 673Q1006 626 976 608Q1005 603 1018 634V607Q1019 572 1049 573L1070 575V548Q1068 507 1105 506Q1164 501 1201 506L1352 525Q1375 527 1374 538V554L1332 562V653L1343 655V607Q1350 598 1455 605L1460 650L1478 648Q1474 633 1508 638Q1501 618 1485 617Q1492 598 1516 603Q1501 592 1496 582L1524 586Q1536 552 1566 554L1560 435L1565 420L1932 323L1968 337L1966 432Q2025 442 2026 497L2027 617L2032 618V795L2014 797L2006 823L1973 830L1992 836V1072L1978 1082L1903 1105L1901 1135L1838 1135L1835 1124L1747 1105L1747 1135L1592 1135L1580 1099L1547 1099Q1541 1127 1483 1117L1425 1007L1401 995L1397 1086Q1187 1126 1045 1090L1054 1012L1029 994L1052 899L1023 843L1028 805L1085 796V778L1041 778Q1039 796 999 793Q978 790 981 755L984 729L997 727Q980 689 949 697L968 677Z"/>
 </clipPath></defs>
@@ -99,19 +99,19 @@
 <div class="center"><p class="eyebrow">Our services</p><h2>How we bring <em>brands to life.</em></h2></div>
 <div class="offers">
 <article>
-{{#service0Image}}<svg class="scene" viewBox="146 296 422 289" aria-hidden="true"><image href="/studio/assets/cred-05.webp" width="2048" height="1152"/></svg>{{/service0Image}}
+{{#service0Image}}<svg class="scene" viewBox="146 296 422 289" role="img" aria-label="{{service0Alt}}"><image href="/studio/assets/cred-05.webp" width="2048" height="1152"/></svg>{{/service0Image}}
 <h3>{{service0Name}}</h3>
 <p>{{service0Desc}}</p>
 <details><summary>What we deliver<svg class="icon"><use href="#plus"/></svg></summary><ul>{{service0List}}</ul><a href="#contact" data-service="Corporate & brand experiences">Discuss an event</a></details>
 </article>
 <article>
-{{#service1Image}}<svg class="scene" viewBox="692 302 422 289" aria-hidden="true"><image href="/studio/assets/cred-05.webp" width="2048" height="1152"/></svg>{{/service1Image}}
+{{#service1Image}}<svg class="scene" viewBox="692 302 422 289" role="img" aria-label="{{service1Alt}}"><image href="/studio/assets/cred-05.webp" width="2048" height="1152"/></svg>{{/service1Image}}
 <h3>{{service1Name}}</h3>
 <p>{{service1Desc}}</p>
 <details><summary>What we deliver<svg class="icon"><use href="#plus"/></svg></summary><ul>{{service1List}}</ul><a href="#contact" data-service="Creative & AV">Discuss a creative brief</a></details>
 </article>
 <article>
-{{#service2Image}}<svg class="scene" viewBox="1271 291 448 307" aria-hidden="true"><image href="/studio/assets/cred-05.webp" width="2048" height="1152"/></svg>{{/service2Image}}
+{{#service2Image}}<svg class="scene" viewBox="1271 291 448 307" role="img" aria-label="{{service2Alt}}"><image href="/studio/assets/cred-05.webp" width="2048" height="1152"/></svg>{{/service2Image}}
 <h3>{{service2Name}}</h3>
 <p>{{service2Desc}}</p>
 <details><summary>What we deliver<svg class="icon"><use href="#plus"/></svg></summary><ul>{{service2List}}</ul><a href="#contact" data-service="Exhibitions & installations">Discuss an exhibition</a></details>
@@ -119,7 +119,7 @@
 </div>
 </section>
 <section id="about" class="tinted"><div class="wrap block split">
-<div class="studio">{{#studioImage}}<svg viewBox="1073 263 930 544" role="img" aria-label="HappyWit designer with a stage and an exhibition stand">
+<div class="studio">{{#studioImage}}<svg viewBox="1073 263 930 544" role="img" aria-label="{{studioAlt}}">
 <defs><clipPath id="studio-clip"><path d="M1078 270H2000V718L1953 737L1678 792Q1608 802 1570 794L1350 736L1286 736V751H1274V779H1264V754H1229V793H1219V755H1207Q1203 800 1191 800L1123 800Q1114 799 1117 771H1096V726H1078Z"/></clipPath></defs>
 <image href="/studio/assets/cred-02.webp" width="2048" height="1152" clip-path="url(#studio-clip)"/></svg>{{/studioImage}}</div>
 <div><p class="eyebrow">About HappyWit</p><h2>{{aboutTitle}}</h2>
@@ -231,8 +231,8 @@
 <p class="team-signoff">{{signoff}}</p>
 </div></section>
 <section id="questions" class="wrap block" aria-labelledby="questions-title">
-<div class="faq-intro"><p class="eyebrow">Before we begin</p><h2 id="questions-title">Frequently asked <em>questions.</em></h2>
-{{#faqImage}}<img src="/studio/assets/faq.webp" alt="" width="1536" height="1024" loading="lazy">{{/faqImage}}
+<div class="faq-intro"><p class="eyebrow">Before we begin</p><h2 id="questions-title">{{questionsHeading}}</h2>{{introduction}}
+{{#faqImage}}<img src="/studio/assets/faq.webp" alt="{{faqAlt}}" width="1536" height="1024" loading="lazy">{{/faqImage}}
 <a href="#contact" class="button"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Discuss your brief</a></div>
 <div class="faq-body">
 <div class="filters" role="group" aria-label="Filter frequently asked questions" hidden>
@@ -284,7 +284,7 @@
 </dialog>
 <dialog id="film" aria-labelledby="film-title">
 <div class="film-head"><h2 id="film-title">{{filmName}}</h2><button type="button" class="round" aria-label="Close film" autofocus><svg class="icon"><use href="#close"/></svg></button></div>
-<video controls preload="none" playsinline poster="/images/hero/home-video-poster.webp" aria-label="HappyWit brand film" width="1280" height="720" src="{{film}}"></video>
+<video controls preload="none" playsinline poster="{{videoThumb}}" aria-label="HappyWit brand film" width="1280" height="720" src="{{film}}"></video>
 <p hidden class="film-error">The player couldn’t load the film. <a href="{{film}}" target="_blank" rel="noopener">Open the original video</a></p>
 </dialog>
 </body></html>

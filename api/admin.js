@@ -1,7 +1,8 @@
 import {createHmac,scrypt,randomBytes,timingSafeEqual} from 'node:crypto'
 import {promisify} from 'node:util'
 import {read,write,post,noCache,fail,check,upload,inbox,remove,hash,uid} from '../cms/storage.js'
-import {initial,fields,validate,render} from '../cms/render.js'
+import {documents} from '../cms/discovery.js'
+import {initial,fields,validate,render,withDefaults} from '../cms/render.js'
 
 const ID='hello@happywitevents.com'
 const cookieName='__Host-hwadmin'
@@ -64,22 +65,31 @@ export default async function handler(req,res){
     if(b.action==='upload')return res.json({url:await upload(b.file)})
     if(b.action==='inbox')return res.json(await inbox(b.cursor))
     if(b.action==='delete'){await remove(b.id);return res.json({ok:true})}
+    if(b.action==='inspect'){
+      const content=validate(b.content)
+      const head=render(content).split('</head>')[0]
+      const graph=JSON.parse(head.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])
+      return res.json({files:{'Structured data':JSON.stringify(graph,null,2),'Meta tags':head.slice(head.indexOf('<title>'),head.indexOf('<script defer')),...documents(content)}})
+    }
     if(b.action==='preview')return res.json({html:render(b.content).replace('<script defer src="/studio/analytics.js"></script>','').replace('id="brief"','id="brief" inert')})
     const {data,etag}=await read('content.json')
     const state=data||{version:0,live:initial,draft:null,previous:null}
     // Older drafts, live content and rollbacks predate the branding controls.
     for(const key of ['live','draft','previous']){
-      if(state[key])state[key]={siteLogo:'',opening:'on',...state[key]}
+      if(state[key])state[key]=withDefaults(state[key])
     }
     if(b.action==='load')return res.json({fields,state})
     check(b.version===state.version,'A newer version exists. Refresh before saving.',409)
+    // A tab opened before this release can still submit its existing draft.
+    check(b.content&&typeof b.content==='object'&&!Array.isArray(b.content),'Missing draft content.')
+    const submitted={...(state.draft||state.live),...b.content}
     const now=new Date().toISOString()
     if(b.action==='save'){
-      state.draft=validate(b.content)
+      state.draft=validate(submitted)
       state.updated=now
     }else if(b.action==='publish'){
       state.previous=state.live
-      state.live=validate(b.content)
+      state.live=validate(submitted)
       state.draft=null
       state.published=now
     }else{check(false)}

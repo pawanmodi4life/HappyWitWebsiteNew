@@ -7,8 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <title>HappyWit · Studio CMS</title>
 <link rel="icon" href="/studio/assets/mark.svg">
-<link rel="stylesheet" href="/studio/admin.css?v=3">
-<script defer src="/studio/admin.js?v=3"></script>
+<link rel="stylesheet" href="/studio/admin.css?v=4">
+<script defer src="/studio/admin.js?v=4"></script>
 </head>
 <body>
 <template id="brand"><svg viewBox="116 187 950 291" role="img" aria-label="HappyWit" class="brand"><image href="/studio/assets/cred-01.webp" width="2048" height="1152"/></svg></template>
@@ -59,6 +59,12 @@
 </main>
 </div>
 <div id="toast" role="status" hidden></div>
+<dialog id="inspect" aria-labelledby="draft-label">
+<div class="heading"><h2 id="draft-label">Draft output</h2><button id="done">Close</button></div>
+<select id="file-type" aria-label="Choose draft output"></select>
+<pre id="output" tabindex="0"></pre>
+<p class="muted">These changes stay private until you publish.</p>
+</dialog>
 <dialog id="viewer"><div><strong>Draft preview</strong><button id="close">Close preview</button></div><iframe title="Draft preview" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></dialog>
 <dialog id="password"><h2>Change password</h2><form id="passwordForm">
 <label>Current password<input type="password" autocomplete="current-password" required name="current"></label>

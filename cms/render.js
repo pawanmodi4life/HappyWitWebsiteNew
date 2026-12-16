@@ -1,7 +1,14 @@
+import {settings,updateGraph,publicImage,poster} from './discovery.js'
 import {readFileSync} from 'node:fs'
 const source=readFileSync(process.cwd()+'/cms/template.html','utf8')
 const {fields,faq,schema}=JSON.parse(readFileSync(process.cwd()+'/cms/content.json','utf8'))
+for(const f of fields){
+  if(f.section==='Search & sharing'){f.section='SEO';f.group='Search listing'}
+  if(f.section==='FAQs'){f.section='AEO';f.group='FAQ artwork'}
+}
+fields.push(...settings)
 export {fields}
+export const withDefaults=data=>({...Object.fromEntries(settings.map(f=>[f.key,f.value])),siteLogo:'',opening:'on',...data})
 export const initial={...Object.fromEntries(fields.map(f=>[f.key,f.value])),faq}
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const valid=(yes,label)=>{if(!yes)throw Object.assign(new Error('Please check '+label+'.'),{http:400})}
@@ -12,10 +19,19 @@ function youtube(v){
 }
 export function validate(data){
   valid(data && typeof data==='object','your content')
+  data=withDefaults(data)
   const result={}
-  for(const {key,type,limit,label,section} of fields){
+  for(const {key,type,limit,label,section,optional,choices} of fields){
     const v=data[key]??(type==='image'||type==='switch'?initial[key]:undefined),hint=section+' / '+label
-    valid(typeof v==='string'&&(type==='image'||v.trim())&&v.length<=limit,hint)
+    valid(typeof v==='string'&&(optional||type==='image'||v.trim())&&v.length<=limit,hint)
+    if(optional&&!v.trim()){result[key]='';continue}
+    if(choices)valid(choices.includes(v),hint)
+    if(type==='country')valid(/^[A-Z]{2}$/.test(v),hint)
+    if(type==='token')valid(/^[A-Za-z0-9._=-]+$/.test(v),hint)
+    if(type==='seconds')valid(/^[1-9]\d{0,5}$/.test(v),hint)
+    if(type==='date')valid(/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().startsWith(v),hint)
+    if(key==='profiles')for(const link of v.split(/\r?\n/).map(s=>s.trim()).filter(Boolean))
+      valid(/^https:\/\//i.test(link)&&URL.canParse(link)&&!new URL(link).username&&!new URL(link).password,hint)
     if(type==='switch')valid(['on','off'].includes(v),hint)
     if(type==='email')valid(/^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(v),hint)
     if(type==='phone')valid(/^\+?[0-9 ()-]+$/.test(v)&&/^\d{8,15}$/.test(v.replace(/\D/g,'')),hint)
@@ -57,8 +73,19 @@ export function render(data){
     else film.contentUrl=v.film
   }
   nodes.find(n=>n['@type']==='FAQPage').mainEntity=v.faq.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))
+  updateGraph(graph,v,film,v.film!==initial.film)
   const html=Object.fromEntries(fields.map(f=>[f.key,escape(v[f.key])]))
   for(const f of fields.filter(f=>f.type==='lines'))html[f.key]=html[f.key].split('\n').filter(x=>x.trim()).map(x=>'<li>'+x+'</li>').join('')
+  html.socialTitle=html.socialTitle||html.title
+  html.socialDesc=html.socialDesc||html.desc
+  html.shareURL=escape(publicImage(v.socialImage||poster,v))
+  html.socialAlt=html.socialAlt||(v.socialImage?html.socialTitle:'A glowing pencil draws the opening line of HappyWit’s brand film')
+  html.videoThumb=html.videoPoster||'/images/hero/home-video-poster.webp'
+  html.robots=[v.indexing==='on'?'index':'noindex',v.following==='on'?'follow':'nofollow','max-image-preview:'+v.imagePreview,v.snippets==='on'?'max-video-preview:-1, max-snippet:-1':'nosnippet'].join(', ')
+  html.verifyTags=[['google-site-verification',html.googleVerify],['msvalidate.01',html.bingVerify]].map(([name,value])=>value?'<meta name="'+name+'" content="'+value+'">':'').join('\n')
+  html.questionsHeading=v.questionsTitle===initial.questionsTitle?'Frequently asked <em>questions.</em>':html.questionsTitle
+  html.introduction=v.answerIntro?'<p style="margin:1em 0;line-height:1.6">'+html.answerIntro+'</p>':''
+  for(let i=0;i<3;i++)html['service'+i+'Alt']||=html['service'+i+'Name']
   html.brandMark=v.siteLogo
     ?'<img class="site-wordmark" alt="HappyWit" fetchpriority="high" src="'+html.siteLogo+'">'
     :'<svg viewBox="0 0 950 291" aria-hidden="true"><use href="#logo"/></svg>'
@@ -72,7 +99,7 @@ export function render(data){
   let page=source.replace(/\{\{#(\w+)\}\}([\s\S]*?)\{\{\/\1\}\}/g,(_,key,original)=>{
     if(!v[key])return original
     const cls=key==='heroImage'?'stage':key.startsWith('service')?'scene':key.endsWith('Card')?'leader-art':key.endsWith('Photo')?'':'cms-image'
-    const alt=key.startsWith('lead')?html[key.slice(0,5)+'Name']:key.startsWith('service')?html[key.slice(0,8)+'Name']:''
+    const alt=key.startsWith('lead')?html[key.slice(0,5)+'Name']:html[key.replace(/Image$/,'Alt')]||''
     html[key+'Tag']='<img class="'+cls+'" src="'+html[key]+'" alt="'+alt+'" '+(key==='heroImage'?'':'loading="lazy"')+'>'
     return '{{'+key+'Tag}}'
   })
