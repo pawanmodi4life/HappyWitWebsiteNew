@@ -1,4 +1,4 @@
-import {get,put,del,list} from '@vercel/blob'
+import {get,put,del,list,BlobPreconditionFailedError} from '@vercel/blob'
 import {randomBytes,createHash} from 'node:crypto'
 
 export const root=process.env.VERCEL_ENV==='production'?'live/':'preview/'
@@ -8,16 +8,19 @@ export function check(valid,message='Invalid request',status=400){
   if(!valid) throw Object.assign(new Error(message),{http:status})
 }
 export function fail(res,err){
-  if(err.name==='BlobPreconditionFailedError'||err.name==='BlobAlreadyExistsError')
+  if(err instanceof BlobPreconditionFailedError||err.name==='BlobPreconditionFailedError'||err.name==='BlobAlreadyExistsError')
     return res.status(409).json({error:'Another update was saved. Refresh before editing again.'})
   if(err.http)return res.status(err.http).json({error:err.message})
-  console.error('CMS operation failed',err.name,err.code||'')
+  console.error('CMS operation failed',err.constructor?.name||err.name,err.code||'')
   return res.status(503).json({error:'Storage is temporarily unavailable. Please try again.'})
 }
 export async function read(path){
   const result=await get(root+path,{access:'private',useCache:false})
   if(!result)return {data:null}
-  return {data:await new Response(result.stream).json(),etag:result.blob.etag}
+  // GET may include the HTTP weak validator wrapper W/"…". Blob's
+  // conditional write compares the underlying version, without that wrapper.
+  const etag=result.blob.etag.replace(/^W\//,'').replace(/^"(.*)"$/,'$1')
+  return {data:await new Response(result.stream).json(),etag}
 }
 export async function write(path,data,etag){
   return put(root+path,JSON.stringify(data),{access:'private',contentType:'application/json',addRandomSuffix:false,...(etag?{allowOverwrite:true,ifMatch:etag}:{})})
